@@ -22,6 +22,8 @@ require_once(JPATH_COMPONENT.DS.'includes'.DS.'css_path.php');
 $itemid 		= clm_core::$load->request_int( 'Itemid' );
 $config			= clm_core::$db->config();
 $fixth_ttln		= $config->fixth_ttln;
+// Userkennung holen
+$jid = clm_core::$access->getJid();
 
 // CLM-Container
 echo "<div id='clm'><div id='turnier_teilnehmer'>";
@@ -48,6 +50,9 @@ if (!$archive_check) {
 
 // PDF-Link
 echo CLMContent::createPDFLink('turnier_teilnehmer', Text::_('TOURNAMENT_PARTICIPANTLIST'), array('turnier' => $this->turnier->id, 'layout' => 'teilnehmer'));
+if ($jid > 0) { 
+	echo CLMContent::createPDFLink('turnier_teilnehmer', Text::_('TOURNAMENT_PARTICIPANTCARDS'), array('turnier' => $this->turnier->id, 'layout' => 'teilnehmerkarten'));
+}
     echo CLMContent::componentheading($heading);
 	require_once(JPATH_COMPONENT.DS.'includes'.DS.'submenu_t.php');
 	$turParams = new clm_class_params($this->turnier->params);
