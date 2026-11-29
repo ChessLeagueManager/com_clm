@@ -448,7 +448,8 @@ function clm_api_db_report_save($liga, $runde, $dg, $paar, $comment, $ko_decisio
 	if (!isset($out["liga"][0]->datum)) {
 		$date = - 1;
 	} else {
-		$date = $out["liga"][0]->datum;
+		if (isset($out["paar"][0]->pdate) AND $out["paar"][0]->pdate > '1970-01-01') $date = $out["paar"][0]->pdate;
+		else $date = $out["liga"][0]->datum;
 	}
 	if (!isset($out["liga"][0]->hmf)) {
 		$hmf = "";

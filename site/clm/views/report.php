@@ -1,9 +1,9 @@
 <?php
 /**
  * @ CLM Extern Component
- * @Copyright (C) 2008-2023 CLM Team.  All rights reserved
+ * @Copyright (C) 2008-2026 CLM Team.  All rights reserved
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
- * @link http://www.chessleaguemanager.de
+ * @link https://chessleaguemanager.org
 */
 function clm_view_report($out) {
 	clm_core::$load->load_css("report");
@@ -38,8 +38,10 @@ function clm_view_report($out) {
 		 echo " (".$dg.". ".$lang->dg.")";
 	}
 	if ($liga[0]->datum != '0000-00-00' && $liga[0]->datum != '1970-01-01' && $liga[0]->datum) { 
-		//echo ', am '.	clm_core::$load->date_to_string($liga[0]->datum,false); 
-		echo '  '.$lang->date_on.' '.clm_core::$cms->showDate($liga[0]->datum, $lang->date_format_clm_f);
+		if (isset($paar[0]->pdate) AND $paar[0]->pdate > '1970-01-01')  
+			echo '  '.$lang->date_on.' '.clm_core::$cms->showDate($paar[0]->pdate, $lang->date_format_clm_f);
+		else 
+			echo '  '.$lang->date_on.' '.clm_core::$cms->showDate($liga[0]->datum, $lang->date_format_clm_f);
 	}
 	echo "</h4>";
 

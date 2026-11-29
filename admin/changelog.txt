@@ -25,6 +25,7 @@ $ -> Language fix or change
 + Einzelturniere: Spiellokal pro Runde möglich
 + Testfunktion zu Feinwertungen nach SWT-Import für Entwickler
 + Einzelturniere: Paarungskarten pro Runde
+^ Ergebnismeldung Liga: Beachtung Spieltermin pro Paarung
 
 - - - - - 5.1.2 - [07-10-2026] - - - - - - - - - - - - - - - - - - - -
 + ELO-Auswertungsdatei monatlich erstellen
