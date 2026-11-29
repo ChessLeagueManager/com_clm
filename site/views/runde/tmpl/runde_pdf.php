@@ -124,6 +124,7 @@ $now = $date->toSQL();
 $pdf=new PDF();
 $pdf->AliasNbPages();
 $pdf->AddPage();
+$pdf->SetFillColor(220);
 
 $pdf->SetFont('Times','',$date_font);
 	$pdf->Cell(10,4,' ',0,0);
@@ -258,11 +259,13 @@ for ($y=0; $y< ($liga[0]->teil)/2; $y++){
 		if (!$cr) $pdf->SetX($xx1); else $pdf->SetX($xx2);
 		$breite2 = 4;
 		$breite1 = 38;
+		if ($einzel[$w]->weiss == 1) { $fhsnr = 0; $fgsnr = 1; }
+		else { $fhsnr = 1; $fgsnr = 0; }
 		if ($ms === false) $einzel[$w]->hsnr = (string) $einzel[$w]->tmnr.'-'.$einzel[$w]->trang;
 		if ($pdf->GetStringWidth($einzel[$w]->hsnr) > $breite2) {
 			$breite2 = $pdf->GetStringWidth($einzel[$w]->hsnr) + 1;
 			$breite1 = $breite1 + 4 - $pdf->GetStringWidth($einzel[$w]->hsnr) - 1;  }
-		$pdf->Cell($breite2,$zelle,$einzel[$w]->hsnr,'L',0);
+		$pdf->Cell($breite2,$zelle,$einzel[$w]->hsnr,'L',0,'C',$fhsnr);
 		if (is_null($einzel[$w]->hname)) $einzel[$w]->hname = '';
 		$htext = clm_core::$load->utf8decode($einzel[$w]->hname);
 		if ($einzel[$w]->hstatus != 'A' AND $einzel[$w]->hstatus != '') $htext .= ' ('.$einzel[$w]->hstatus.')';
@@ -316,8 +319,8 @@ for ($y=0; $y< ($liga[0]->teil)/2; $y++){
 		if ($pdf->GetStringWidth($htext) > $breite1) {
 			while($pdf->GetStringWidth($htext)>$breite1) $htext = substr($htext,0,-1); }
 		if ($ms) { $pdf->Cell($breite1,$zelle,$htext,0,0,'L'); 
-			$pdf->Cell($breite2,$zelle,$einzel[$w]->gsnr,'R',1,'R'); }
-		else { $pdf->Cell($breite2,$zelle,$einzel[$w]->gsnr,'L',0,'L');
+			$pdf->Cell($breite2,$zelle,$einzel[$w]->gsnr,'R',1,'R',$fgsnr); }
+		else { $pdf->Cell($breite2,$zelle,$einzel[$w]->gsnr,'L',0,'L',$fgsnr);
 			$pdf->Cell($breite1,$zelle,$htext,'R',1,'L'); }
 		//
 		if ($einzel[$w]->dwz_edit !="") { 

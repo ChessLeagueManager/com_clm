@@ -27,7 +27,7 @@ $ -> Language fix or change
 + Einzelturniere: Paarungskarten pro Runde
 ^ Ergebnismeldung Liga: Beachtung Spieltermin pro Paarung
 + Einzelturniere: Teilnehmerkarten (Beta)
-
+^ pdf-Rundenbericht: erg‰nzt um Farbanzeige Weiﬂ/Schwarz
 
 - - - - - 5.1.2 - [07-10-2026] - - - - - - - - - - - - - - - - - - - -
 + ELO-Auswertungsdatei monatlich erstellen
