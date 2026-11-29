@@ -387,11 +387,14 @@ echo "<br>dateEnd $dateEnd";
 							$players[$i]->name = $result[1]["fide_name"];
 						if (isset($result[1]["fide_rating"]) AND is_numeric($result[1]["fide_rating"]))
 							$players[$i]->FIDEelo = $result[1]["fide_rating"];
+						if (isset($result[1]["fide_federation"]))
+							$players[$i]->FIDEcco = $result[1]["fide_federation"];
 					}
 				}
 				$line	.= ' '.sprintf('%-33s',clm_core::$load->sub_umlaute($players[$i]->name));
 				if ($players[$i]->FIDEelo <= 0) $players[$i]->FIDEelo = NULL;
 				$line	.= ' '.sprintf('%4s',$players[$i]->FIDEelo);
+				$line	.= ' '.sprintf('%3s',$players[$i]->FIDEcco);
 			}
 			$line	.= ' '.sprintf('%11s',$players[$i]->FIDEid);
 			$line	.= ' '.sprintf('%-4s/  /  ',$players[$i]->birthYear);
