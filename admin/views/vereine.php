@@ -233,7 +233,7 @@ public static function setVereinToolbar()
 		}
 		ToolBarHelper::custom( 'upload_logo', 'upload.png', 'upload_f2.png', Text::_('Vereinslogo laden'), false);
 		ToolBarHelper::cancel();
-		ToolBarHelper::help( 'screen.clm.edit' );
+		ToolBarHelper::help( null, null, 'https://wiki.chessleaguemanager.org/index.php/Clm/5.2.0/hilfe.clm.verein' );
 	}
 		
 public static function verein( &$row, $lists, $option )

@@ -12,6 +12,13 @@ $ -> Language fix or change
 - -> Removed
 ! -> Note
 
+- - - - - 5.1.4 - [02-12-2026] - - - - - - - - - - - - - - - - - - - -
+^ Ergebnismeldung Liga: Beachtung Spieltermin pro Paarung
++ Einzelturniere: Teilnehmerkarten (Beta)
+^ pdf-Rundenbericht: ergänzt um Farbanzeige Weiß/Schwarz
+# Einzelturniere: Löschen/Anlegen Rundentermine
++ weitere Bedenkzeiten
+
 - - - - - 5.1.3 - [19-11-2026] - - - - - - - - - - - - - - - - - - - -
 ^ Teamwettbewerbe: Export/Import über TRF-Format
 ^ Einzelturniere: Anpassung Feinwertungen (FIDE 03/2026)
@@ -25,9 +32,6 @@ $ -> Language fix or change
 + Einzelturniere: Spiellokal pro Runde möglich
 + Testfunktion zu Feinwertungen nach SWT-Import für Entwickler
 + Einzelturniere: Paarungskarten pro Runde
-^ Ergebnismeldung Liga: Beachtung Spieltermin pro Paarung
-+ Einzelturniere: Teilnehmerkarten (Beta)
-^ pdf-Rundenbericht: ergänzt um Farbanzeige Weiß/Schwarz
 
 - - - - - 5.1.2 - [07-10-2026] - - - - - - - - - - - - - - - - - - - -
 + ELO-Auswertungsdatei monatlich erstellen
