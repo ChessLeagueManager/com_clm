@@ -392,67 +392,67 @@ switch ($controllerName) {
 			$controllerName = 'info';
 		}
 		break;
-	case 'ligen';
+	case 'ligen':
 		if(!$clmAccess->access('BE_league_general')) {		
 			$app->enqueueMessage( Text::_( 'NO_PERMISSION' ),'warning' );
 			$controllerName = 'info';
 		}
 		break;
-	case 'mturniere';
+	case 'mturniere':
 		if(!$clmAccess->access('BE_teamtournament_general')) {		
 			$app->enqueueMessage( Text::_( 'NO_PERMISSION' ),'warning' );
 			$controllerName = 'info';
 		}
 		break;
-	case 'paarung';
+	case 'paarung':
 		if(!$clmAccess->access('BE_league_edit_fixture') AND !$clmAccess->access('BE_teamtournament_edit_fixture')) {		
 			$app->enqueueMessage( Text::_( 'NO_PERMISSION' ),'warning' );
 			$controllerName = 'info';
 		}
 		break;
-	case 'pairingdates';
+	case 'pairingdates':
 		if(!$clmAccess->access('BE_league_edit_fixture') AND !$clmAccess->access('BE_teamtournament_edit_fixture')) {		
 			$app->enqueueMessage( Text::_( 'NO_PERMISSION' ),'warning' );
 			$controllerName = 'info';
 		}
 		break;
-	case 'paarungsliste';
+	case 'paarungsliste':
 		if(!$clmAccess->access('BE_league_edit_fixture')) {		
 			$app->enqueueMessage( Text::_( 'NO_PERMISSION' ),'warning' );
 			$controllerName = 'info';
 		}
 		break;
-	case 'dewis';
+	case 'dewis':
 		if(!$clmAccess->access('BE_dewis_general')) {		
 			$app->enqueueMessage( Text::_( 'NO_PERMISSION' ),'warning' );
 			$controllerName = 'info';
 		}
 		break;
-	case 'runden';
+	case 'runden':
 		if(!$clmAccess->access('BE_league_edit_round')) {		
 			$app->enqueueMessage( Text::_( 'NO_PERMISSION' ),'warning' );
 			$controllerName = 'info';
 		}
 		break;
-	case 'vereine';
+	case 'vereine':
 		if(!$clmAccess->access('BE_league_edit_round')) {		
 			$app->enqueueMessage( Text::_( 'NO_PERMISSION' ),'warning' );
 			$controllerName = 'info';
 		}
 		break;
-  case 'meldelisten';
+  case 'meldelisten':
 		if(!$clmAccess->access('BE_team_registration_list')) {		
 			$app->enqueueMessage( Text::_( 'NO_PERMISSION' ),'warning' );
 			$controllerName = 'info';
 		}
 		break;
-  case 'ranglisten';
+  case 'ranglisten':
 		if(!$clmAccess->access('BE_club_edit_ranking')) {		
 			$app->enqueueMessage( Text::_( 'NO_PERMISSION' ),'warning' );
 			$controllerName = 'info';
 		}
 		break;
-  case 'gruppen';
+  case 'gruppen':
 		if(!$clmAccess->access('BE_club_edit_ranking')) {		
 			$app->enqueueMessage( Text::_( 'NO_PERMISSION' ),'warning' );
 			$controllerName = 'info';
@@ -465,29 +465,29 @@ switch ($controllerName) {
 			$controllerName = 'info';
 		}
 		break;
-	case 'users';
+	case 'users':
 		if(!$clmAccess->access('BE_user_general')) {		
 			$app->enqueueMessage( Text::_( 'NO_PERMISSION' ),'warning' );
 			$controllerName = 'info';
 		}
 		break;
-	case 'dwz';
+	case 'dwz':
 //		if(!$clmAccess->access('BE_database_general')) {		
 		if(!$clmAccess->access('BE_club_edit_member')) {		
 			$app->enqueueMessage( Text::_( 'NO_PERMISSION' ),'warning' );
 			$controllerName = 'info';
 		}
 		break;
-	case 'swt';
+	case 'swt':
 		if(!$clmAccess->access('BE_swt_general')) {		
 			$app->enqueueMessage( Text::_( 'NO_PERMISSION' ),'warning' );
 			$controllerName = 'info';
 	}
 		break;
-	case 'konfiguration';
+	case 'konfiguration':
 		$controllerName = 'info';
 		break;
-	case 'check';
+	case 'check':
 		if (clm_core::$access->getType() != "0") {
 			$controllerName = 'check';
 		} else {
