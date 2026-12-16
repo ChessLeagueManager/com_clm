@@ -36,7 +36,12 @@ function clm_api_db_player_by_pkz($pkz) {
 			curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 			$response = curl_exec($ch);
 			$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-			curl_close($ch);
+//      	curl_close($ch);
+			if (PHP_VERSION_ID < 80000) {
+				curl_close($ch);
+			} else {
+				unset($ch);
+			}
 			if ($httpCode !== 200) {
 				$error = json_encode(['error php_spieler' => 'Token ist ung&uuml;ltig oder abgelaufen (httpCode=' . $httpCode . "/" . json_encode($response) . ")."]);
 				clm_core::$api->test_print('httpCode-Error',$error);

@@ -631,7 +631,12 @@ echo "<br><br>encodedEMsg".json_last_error_msg();
 	// Antwort des Servers
 	// !!! hier muss dringend geprüft werden ob sinnvolle Ergebnisse zurückkehren !!!
 	$result = curl_exec($curl);
-	curl_close($curl);
+//  curl_close($ch);
+	if (PHP_VERSION_ID < 80000) {
+		curl_close($ch);
+	} else {
+		unset($ch);
+	}
 echo "<br><br>result"; var_dump($result);
 clm_core::$api->test_print('result',$result);
 //die();

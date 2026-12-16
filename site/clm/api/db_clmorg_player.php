@@ -60,7 +60,12 @@ function clm_api_db_clmorg_player($zps = - 1, $incl_pd = 0, $mgl_nr = array()) {
 			
 		$response = curl_exec($ch);
 		$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-		curl_close($ch);
+//		curl_close($ch);
+		if (PHP_VERSION_ID < 80000) {
+			curl_close($ch);
+		} else {
+			unset($ch);
+		}
 		if ($httpCode !== 200) {
 			$error = json_encode(['error php_spieler' => 'Token ist ung&uuml;ltig oder abgelaufen (httpCode=' . $httpCode . "/" . json_encode($response) . ")."]);
 //clm_core::$api->test_print('Error1',$error);
@@ -94,7 +99,7 @@ function clm_api_db_clmorg_player($zps = - 1, $incl_pd = 0, $mgl_nr = array()) {
 		}
 		$mgl_nr = $member["memberNo"];
 		$counter++;
-		if (!array_key_exists((integer)$mgl_nr, $aold)) {  
+		if (!array_key_exists((int)$mgl_nr, $aold)) {  
 			// neuer Eintrag
 			// am Saisonstart werden Spieler mit Austrittsdatum überlesen
 			if (isset($member["leavingdate"]) AND $anz == 0 ) continue; 

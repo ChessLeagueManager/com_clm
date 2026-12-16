@@ -3,7 +3,7 @@
  * @ Chess League Manager (CLM) Component 
  * @Copyright (C) 2008-2026 CLM Team  All rights reserved
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
- * @link http://www.chessleaguemanager.de
+ * @link https://chessleaguemanager.org
 */
 /**
  * OAuth2 Client Credentials Flow mit Refresh-Token-Unterstützung
@@ -97,7 +97,12 @@ clm_core::$api->test_print(date("Y-m-d H:i:s") . " : ",$line);
         $httpCode     = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $effectiveUrl = curl_getinfo($ch, CURLINFO_EFFECTIVE_URL);
         $curlError    = curl_error($ch);
-        curl_close($ch);
+//      curl_close($ch);
+		if (PHP_VERSION_ID < 80000) {
+			curl_close($ch);
+		} else {
+			unset($ch);
+		}
 
         if ($effectiveUrl !== $this->tokenEndpoint) {
 		clm_class_OAuth2Client::debug("ℹ️  Weitergeleitet zu: $effectiveUrl\n");
@@ -234,7 +239,12 @@ clm_core::$api->test_print(date("Y-m-d H:i:s") . " : ",$line);
         $response  = curl_exec($ch);
         $httpCode  = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $curlError = curl_error($ch);
-        curl_close($ch);
+//      curl_close($ch);
+		if (PHP_VERSION_ID < 80000) {
+			curl_close($ch);
+		} else {
+			unset($ch);
+		}
 
         if ($curlError) {
             throw new RuntimeException("cURL-Fehler beim API-Aufruf: $curlError");
