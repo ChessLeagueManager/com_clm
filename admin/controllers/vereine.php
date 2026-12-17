@@ -914,4 +914,15 @@ function upload_logo() {
 	$this->app->redirect($adminLink->url); 		
 }
 
+function maintain_zps()
+	{
+	$mainframe	= Factory::getApplication();
+	// Check for request forgeries
+	defined('_JEXEC') or die( 'Invalid Token' );
+	
+	$option		= clm_core::$load->request_string('option');
+
+	$mainframe->redirect( 'index.php?option='. $option.'&view=zpsusermain');
+	}
+
 }

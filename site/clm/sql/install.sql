@@ -169,6 +169,7 @@ CREATE TABLE IF NOT EXISTS `#__clm_dwz_vereine` (
   `LV` char(1) NOT NULL DEFAULT '',
   `Verband` varchar(4) NOT NULL DEFAULT '',
   `Vereinname` varchar(128) NOT NULL DEFAULT '',
+  `kind` varchar(4) DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `sid_ZPS` (`sid`,`ZPS`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;

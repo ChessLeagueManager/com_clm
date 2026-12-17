@@ -15,6 +15,7 @@ $ -> Language fix or change
 - - - - - 5.1.5 - [xx-xx-2026] - - - - - - - - - - - - - - - - - - - -
 ^ Anpassung php 8.5 
 ^ Anpassung sql_mode ANSI_QUOTES
++ Anlegen zusätzlicher Vereinscodes optional möglich
 
 - - - - - 5.1.4 - [02-12-2026] - - - - - - - - - - - - - - - - - - - -
 ^ Ergebnismeldung Liga: Beachtung Spieltermin pro Paarung
