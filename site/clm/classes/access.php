@@ -1,9 +1,9 @@
 <?php
 /**
  * @ Chess League Manager (CLM) Component 
- * @Copyright (C) 2008-2024 CLM Team.  All rights reserved
+ * @Copyright (C) 2008-2026 CLM Team.  All rights reserved
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
- * @link http://www.chessleaguemanager.de
+ * @link https://chessleaguemanager.org
 */
 /**
  * Benutzerrechteverwaltung
@@ -235,12 +235,14 @@ class clm_class_access {
 			if (((substr($accessvalue, 0, 1) == '=') && ($result == substr($accessvalue, 1, 1))) || ((substr($accessvalue, 0, 1) == '>') && ($result > substr($accessvalue, 1, 1))) || ((substr($accessvalue, 0, 1) == '<') && ($result < substr($accessvalue, 1, 1)))) {
 				// Nur die Gruppen merken in der die Bedingung zutrifft wenn Benutzer ohne gültige Gruppe ausgeschlossen sind			
 				if (!$out) {
-					$groups.= '"' . clm_core::$db->escape(clm_core::$db->usertype->get($id)->usertype) . '",';
+//					$groups.= '"' . clm_core::$db->escape(clm_core::$db->usertype->get($id)->usertype) . '",';
+					$groups.= "'" . clm_core::$db->escape(clm_core::$db->usertype->get($id)->usertype) . "',";
 				}
 			} else {
 				// Nur die Gruppen merken in der die Bedingung NICHT zutrifft wenn Benutzer ohne gültige Gruppe eingeschlossen sind
 				if ($out) {
-					$groups.= '"' . clm_core::$db->escape(clm_core::$db->usertype->get($id)->usertype) . '",';
+//					$groups.= '"' . clm_core::$db->escape(clm_core::$db->usertype->get($id)->usertype) . '",';
+					$groups.= "'" . clm_core::$db->escape(clm_core::$db->usertype->get($id)->usertype) . "',";
 				}
 			}
 		}
@@ -262,7 +264,8 @@ class clm_class_access {
 	// Zu einem Usertype die id finden
 	public static function getUsertypeId($type) {
 		if (!isset(clm_class_access::$usertypeId[$type])) {
-			$query = 'SELECT id FROM #__clm_usertype ' . ' WHERE usertype = "' . clm_core::$db->escape($type) . '"';
+//			$query = 'SELECT id FROM #__clm_usertype ' . ' WHERE usertype = "' . clm_core::$db->escape($type) . '"';
+			$query = "SELECT id FROM #__clm_usertype " . " WHERE usertype = '" . clm_core::$db->escape($type) . "'";
 			$typeResult = clm_core::$db->loadObjectList($query);
 			if (count($typeResult) != 1) {
 				clm_class_access::$usertypeId[$type] = - 1;

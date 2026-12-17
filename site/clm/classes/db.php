@@ -52,6 +52,8 @@ class clm_class_db {
     		exit();
 		}
 		$db[0]->set_charset("utf8");
+//$db[0]->query("SET SESSION sql_mode = 'STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'");
+//$db[0]->query("SET SESSION sql_mode = CONCAT(@@SESSION.sql_mode, ',ANSI_QUOTES')");
 		$db[0]->query("SET SQL_BIG_SELECTS=1");
 		$db[1] = $this->dbConfig[4];
 		$this->db = $db;

@@ -95,11 +95,11 @@ function clm_api_db_tournament_genDWZ($id,$group=true) {
  			$query='SELECT Geburtsjahr, DWZ as dsbDWZ, DWZ_Index as dsbDWZ_Index '
  					.' FROM #__clm_dwz_spieler'
  					.' WHERE sid='.$liga->sid
- 					.' AND ZPS="'. clm_core::$db->escape($spieler[$i]->zps) .'"';
+ 					." AND ZPS='". clm_core::$db->escape($spieler[$i]->zps) ."'";
  		 	if ($countryversion == "de")
-				$query .= ' AND Mgl_Nr="'. clm_core::$db->escape($spieler[$i]->mgl_nr) .'"';
+				$query .= " AND Mgl_Nr='". clm_core::$db->escape($spieler[$i]->mgl_nr) ."'";
  		 	else
-				$query .= ' AND PKZ="'. clm_core::$db->escape($spieler[$i]->PKZ) .'"';
+				$query .= " AND PKZ='". clm_core::$db->escape($spieler[$i]->PKZ) ."'";
  			$birth = clm_core::$db->loadObjectList($query);
 
 			if ($old) { 	// keine DWZ-Angaben in Meldeliste, Berechnung auf Basis dwz_spieler
