@@ -51,6 +51,9 @@
  * @version 0.9.0a 2020-04-17 
  * @version 0.9.0b 2023-11-12 !!!!!!!!!!!!
  */
+/**
+ * 14.12.2026  php 8.5
+ */ 
 class idna_convert extends stdClass {
 
 //    private $version = '0.9.0a';	// due to php 7.4: 4 statements changed with {} replaced by []
@@ -1015,8 +1018,9 @@ class idna_convert extends stdClass {
         if (self::$_mb_string_overload) {
             return mb_strlen($string, '8bit');
         }
-        return strlen((binary) $string);
-    }
+//        return strlen((binary) $string);
+        return strlen((string) $string);		// php 8.5
+	}
 
     /**
      * Attempts to return a concrete IDNA instance.

@@ -24,7 +24,7 @@ $itemid	= clm_core::$load->request_int('Itemid',19);
 $zps	= $this->zps;
 $liga	= $this->liga;
 // aktuellen Benutzer ermitteln
-$cuser = (integer) clm_core::$access->getId();
+$cuser = (int) clm_core::$access->getId();
 
 // Prüfen ob Verein vorhanden ist
  if (!$liga[0]->Vereinname) { ?>

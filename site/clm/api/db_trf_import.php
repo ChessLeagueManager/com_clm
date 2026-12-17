@@ -64,7 +64,7 @@ if ($debug > 1) { echo "<br>line:"; var_dump($line); }
 		$din = substr($line,0,3);
 if ($debug > 1) { echo "<br>din:"; var_dump($din); }
 		if ($din == '001') {
-			$snr = (integer) trim(substr($line,4,4));			
+			$snr = (int) trim(substr($line,4,4));			
 			$a_spielerdaten[$snr] = str_replace("’","'",$line); continue; 
 		}
 		if ($din == '013') { $a_teamdaten[] = str_replace("’","'",$line); continue; }
@@ -136,7 +136,7 @@ if ($debug > 0) { echo "<br>edate:"; var_dump($edate); }
 							$edate = '1970-01-01'; }
 						break;
 			case '062': $teil = $value; break;
-			case '082': $man = (integer) $value; 
+			case '082': $man = (int) $value; 
 if ($debug > 0) { echo "<br>man:"; var_dump($man); }
 						if ($man > 0) $group = true;  
 						break;
@@ -199,18 +199,18 @@ if ($debug > 0) { echo "<br>e_xxs"; var_dump($e_xxs); }
 			case 'XCE': $snr = trim(substr($line,4,4));
 						$a_spielerCE[$snr] = str_replace("’","'",$line); break;					
 			case 'XCF': //$a_xcf = explode(' ', $value);
-						$tiebr1 = (integer) trim(substr($line,4,2));
-						$tiebr2 = (integer) trim(substr($line,7,2));
-						$tiebr3 = (integer) trim(substr($line,10,2));
+						$tiebr1 = (int) trim(substr($line,4,2));
+						$tiebr2 = (int) trim(substr($line,7,2));
+						$tiebr3 = (int) trim(substr($line,10,2));
 						break;
 			case 'XCL': $lokal = clm_core::$load->utf8encode($value);
 if ($debug > 1) { echo "<br>lokal:"; var_dump($lokal); } 
 						break;
-			case 'XCM': $typ = (integer) trim(substr($line,4,2));
-						$dg = (integer) trim(substr($line,7,2));
-						$rundenzahl = (integer) trim(substr($line,10,2));
-						$stamm = (integer) trim(substr($line,13,3));
-						$ersatz = (integer) trim(substr($line,17,3));
+			case 'XCM': $typ = (int) trim(substr($line,4,2));
+						$dg = (int) trim(substr($line,7,2));
+						$rundenzahl = (int) trim(substr($line,10,2));
+						$stamm = (int) trim(substr($line,13,3));
+						$ersatz = (int) trim(substr($line,17,3));
 						break;
 			case 'XCP': if ($params == '') $params = $value; 
 						else $params .= "\n".$value;			
@@ -361,7 +361,7 @@ if ($debug > 0) { echo "<br><br>-- Teamdaten --";	}
   if ($group) {
 	$t_rdata = array();
 	foreach ($a_teamdaten as $line) {
-		$tln_nr = (integer) trim(substr($line,4,3));
+		$tln_nr = (int) trim(substr($line,4,3));
 		$name = trim(substr($line,8,32));
 //if ($debug > 0) { echo "<br>tplayer: ";	var_dump(substr($line,(60),50)); }
 //if ($debug > 0) { echo "<br>tplayer: ";	var_dump(substr($line,(65+5),5)); }
@@ -369,7 +369,7 @@ if ($debug > 0) { echo "<br><br>-- Teamdaten --";	}
 		$tplayer = array();
 		$ip = 1;
 		while ((strlen($line) > (65+($ip*5))) AND (substr($line,(65+($ip*5)),5)) > '   ') {  // result gesetzt
-			$tplayer[$ip] = (integer) trim(substr($line,(65+($ip*5)),5));
+			$tplayer[$ip] = (int) trim(substr($line,(65+($ip*5)),5));
 			$ip++;
 			if ($ip > 99) break;
 		}
@@ -387,12 +387,12 @@ if ($debug > 0) { echo "<br>tplayer: ";	var_dump($tplayer); }
 //echo "<br>Runde 0 "; var_dump(substr($a_teamCD[$tln_nr],51,90));			
 		for ($ir = 1; $ir <= $rundenzahl; $ir++) {
 				$t_rdata[$tln_nr][$id][$ir] = new stdClass();
-				$t_rdata[$tln_nr][$id][$ir]->ergebnis = (integer) trim(substr($a_teamCD[$tln_nr],50+($ir*25),2));
+				$t_rdata[$tln_nr][$id][$ir]->ergebnis = (int) trim(substr($a_teamCD[$tln_nr],50+($ir*25),2));
 				$t_rdata[$tln_nr][$id][$ir]->kampflos = trim(substr($a_teamCD[$tln_nr],53+($ir*25),1));
-				$t_rdata[$tln_nr][$id][$ir]->gegner = (integer) trim(substr($a_teamCD[$tln_nr],56+($ir*25),3));
-				$t_rdata[$tln_nr][$id][$ir]->paar = (integer) trim(substr($a_teamCD[$tln_nr],59+($ir*25),2));
+				$t_rdata[$tln_nr][$id][$ir]->gegner = (int) trim(substr($a_teamCD[$tln_nr],56+($ir*25),3));
+				$t_rdata[$tln_nr][$id][$ir]->paar = (int) trim(substr($a_teamCD[$tln_nr],59+($ir*25),2));
 				$t_rdata[$tln_nr][$id][$ir]->heim = trim(substr($a_teamCD[$tln_nr],62+($ir*25),1));
-				$t_rdata[$tln_nr][$id][$ir]->manpunkte = (integer) trim(substr($a_teamCD[$tln_nr],65+($ir*25),2));
+				$t_rdata[$tln_nr][$id][$ir]->manpunkte = (int) trim(substr($a_teamCD[$tln_nr],65+($ir*25),2));
 				$t_rdata[$tln_nr][$id][$ir]->brettpunkte = trim(substr($a_teamCD[$tln_nr],68+($ir*25),6));
 				if ($t_rdata[$tln_nr][$id][$ir]->brettpunkte <= ' ') $t_rdata[$tln_nr][$id][$ir]->nullmarker = 1; else $t_rdata[$tln_nr][$id][$ir]->nullmarker = 0;
 //echo "<br>Runde $tln_nr $id $ir "; var_dump($t_rdata[$tln_nr][$id][$ir]);			
@@ -418,7 +418,7 @@ if ($debug > 0) { echo "<br>sdata: $tp";	var_dump($sdata); }
 			for ($id = 1; $id <= $dg; $id++) {
 			  for ($ir = 1; $ir <= $rundenzahl; $ir++) {
 				$p_rdata[$id][$ir] = new stdClass();
-				$p_rdata[$id][$ir]->gegner = (integer) trim(substr($sdata,81+($ir*10),4));
+				$p_rdata[$id][$ir]->gegner = (int) trim(substr($sdata,81+($ir*10),4));
 				$p_rdata[$id][$ir]->farbe = substr($sdata,86+($ir*10),1);
 			  }
 			}
@@ -427,7 +427,7 @@ if ($debug > 0) { echo "<br>p_rdata: $tp";	var_dump($p_rdata); }
 			// XCZ club membership
 			if (isset($a_spielerCZ[$tp])) {
 				$pzps = trim(substr($a_spielerCZ[$tp],9,5));
-				$mgl_nr = (integer) trim(substr($a_spielerCZ[$tp],15,4));
+				$mgl_nr = (int) trim(substr($a_spielerCZ[$tp],15,4));
 			} else {
 				$pzps = '';
 				$mgl_nr = 0;
@@ -437,11 +437,11 @@ if ($debug > 0) { echo "<br>p_rdata: $tp";	var_dump($p_rdata); }
 			if (isset($a_spielerCZ[$tp])) {
 			  for ($id = 1; $id <= $dg; $id++) {
 				for ($ir = 1; $ir <= $rundenzahl; $ir++) {
-					$p_rdata[$id][$ir]->paar = (integer) trim(substr($a_spielerCZ[$tp],50+($ir*25),2));
-					$p_rdata[$id][$ir]->brett = (integer) trim(substr($a_spielerCZ[$tp],53+($ir*25),3));
-					$p_rdata[$id][$ir]->heim = (integer) trim(substr($a_spielerCZ[$tp],57+($ir*25),1));
-					$p_rdata[$id][$ir]->ergebnis = (integer) trim(substr($a_spielerCZ[$tp],59+($ir*25),2));
-					$p_rdata[$id][$ir]->kampflos = (integer) trim(substr($a_spielerCZ[$tp],62+($ir*25),1));
+					$p_rdata[$id][$ir]->paar = (int) trim(substr($a_spielerCZ[$tp],50+($ir*25),2));
+					$p_rdata[$id][$ir]->brett = (int) trim(substr($a_spielerCZ[$tp],53+($ir*25),3));
+					$p_rdata[$id][$ir]->heim = (int) trim(substr($a_spielerCZ[$tp],57+($ir*25),1));
+					$p_rdata[$id][$ir]->ergebnis = (int) trim(substr($a_spielerCZ[$tp],59+($ir*25),2));
+					$p_rdata[$id][$ir]->kampflos = (int) trim(substr($a_spielerCZ[$tp],62+($ir*25),1));
 					$p_rdata[$id][$ir]->punkte = trim(substr($a_spielerCZ[$tp],64+($ir*25),4));
 if ($debug > 1) { echo "<br>Spieler $tp Runde $ir "; var_dump($p_rdata[$id][$ir]); }			
 				}
@@ -451,8 +451,8 @@ if ($debug > 1) { echo "<br>Runden zu Spieler $tp dann "; var_dump($p_rdata); }
 //die();
 			// XCR ratings
 			if (isset($a_spielerCR[$tp])) {
-				$start_dwz = (integer) trim(substr($a_spielerCR[$tp],9,4));
-				$FIDEelo = (integer) trim(substr($a_spielerCR[$tp],14,4));
+				$start_dwz = (int) trim(substr($a_spielerCR[$tp],9,4));
+				$FIDEelo = (int) trim(substr($a_spielerCR[$tp],14,4));
 			} else {
 				$start_dwz = 0;
 				$FIDEelo = 0;
@@ -472,7 +472,7 @@ if ($debug > 0) { echo "<br>sql: ";	var_dump($sql); }
 						// Gegner club membership aus XCZ
 						if (isset($a_spielerCZ[$data->gegner])) {
 							$gzps = trim(substr($a_spielerCZ[$data->gegner],9,5));
-							$gmgl_nr = (integer) trim(substr($a_spielerCZ[$data->gegner],15,4));
+							$gmgl_nr = (int) trim(substr($a_spielerCZ[$data->gegner],15,4));
 						} else {
 							$gzps = '';
 							$gmgl_nr = 0;
@@ -526,7 +526,7 @@ if ($debug > 0) { echo "<br><br>-- Spielerdaten --";	}
   if (!$group) {
 	$a_name = array();
 	foreach ($a_spielerdaten as $line) {
-		$snr = (integer) trim(substr($line,4,4));
+		$snr = (int) trim(substr($line,4,4));
 		$geschlecht = strtoupper(trim(substr($line,9,1)));
 		$titel = strtoupper(trim(substr($line,11,3)));
 		$name = addslashes(trim(substr($line,14,33)));
@@ -563,11 +563,11 @@ if ($debug > 0) { echo "<br>snr: $snr  geschlecht: $geschlecht  titel: $titel  n
 		// XCR ratings
 		if (isset($a_spielerCR[$snr])) {
 			$start_dwz = trim(substr($a_spielerCR[$snr],9,4));
-			if (is_numeric($start_dwz)) $start_dwz = (integer) $start_dwz; else $start_dwz = 0;
+			if (is_numeric($start_dwz)) $start_dwz = (int) $start_dwz; else $start_dwz = 0;
 			$FIDEelo = trim(substr($a_spielerCR[$snr],14,4));
-			if (is_numeric($FIDEelo)) $FIDEelo = (integer) $FIDEelo; else $FIDEelo = 0;
+			if (is_numeric($FIDEelo)) $FIDEelo = (int) $FIDEelo; else $FIDEelo = 0;
 			$twz = trim(substr($a_spielerCR[$snr],19,4));
-			if (is_numeric($twz)) $twz = (integer) $twz; else $twz = 0;
+			if (is_numeric($twz)) $twz = (int) $twz; else $twz = 0;
 		} else {
 			$start_dwz = 0;
 //			$FIDEelo   = 0;  // es wird dann FIDEelo aus Spielerkarte 001 genommen
@@ -583,7 +583,7 @@ if ($debug > 0) { echo "<br>snr: $snr  geschlecht: $geschlecht  titel: $titel  n
 		if (isset($a_spielerCZ[$snr])) {
 			$zps = trim(substr($a_spielerCZ[$snr],9,5));
 			$mgl_nr = trim(substr($a_spielerCZ[$snr],15,4));
-			if (is_numeric($mgl_nr)) $mgl_nr = (integer) $mgl_nr; else $mgl_nr = 0;
+			if (is_numeric($mgl_nr)) $mgl_nr = (int) $mgl_nr; else $mgl_nr = 0;
 		} else {
 			$zps = '';
 			$mgl_nr = 0;
@@ -770,7 +770,7 @@ if ($debug > 0) { echo "<br>team $tln_nr "; var_dump($line); }
 					for ($j = 1; $j <= 14; $j++) {
 						$member = substr($line, (31+($j*5)),5);
 						if ($member == '') break;
-						$a_members[$j] = (integer) $member;
+						$a_members[$j] = (int) $member;
 					}
 if ($debug > 0) { echo "<br>team $tln_nr "; var_dump($name); var_dump($a_members);}
 					$keyS = '`swt_tid`, `name`, `sid`, `tln_nr`, `published`';

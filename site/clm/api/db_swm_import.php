@@ -20,7 +20,7 @@ function clm_api_db_swm_import($file,$season,$turnier,$group=false,$update=false
 	$filename = substr($file,$pos1+1);
     $lang = clm_core::$lang->swm_import;
 	if ($test) $debug = 1; else $debug = 0;
-	$auser = (integer) clm_core::$access->getId(); // aktueller CLM-User
+	$auser = (int) clm_core::$access->getId(); // aktueller CLM-User
 	if ($test)	echo "<br><br>Test - keine Übernahme der Daten ins CLM!";
 
 	$new_ID = 0;
@@ -68,12 +68,12 @@ if ($debug > 1) { echo "<br>tournament: ";	var_dump($tournament); }
 	$tournament2 = zzparse_interpret($contents, 'general2',$group, $apos[2],($apos[3]-$apos[2]),$debug);
 if ($debug > 1) { echo "<br>tournament2: ";	var_dump($tournament2); }
 	$tournament["out"][1] = $tournament2["out"][1]; // Anzahl Runden
-	$arunden = (integer) $tournament["out"][1][0]; // Anzahl Runden
+	$arunden = (int) $tournament["out"][1][0]; // Anzahl Runden
 	if ($group) {
 		$tournament["out"][2] = $tournament2["out"][2]; // Anzahl Mannschaften
-		$teil = (integer) $tournament["out"][2][0]; // Anzahl Mannschaften
+		$teil = (int) $tournament["out"][2][0]; // Anzahl Mannschaften
 		$tournament["out"][3] = $tournament2["out"][3]; // Anzahl Bretter
-		$stamm = (integer) $tournament["out"][3][0]; // Anzahl Bretter
+		$stamm = (int) $tournament["out"][3][0]; // Anzahl Bretter
 	}
 	$tournament["out"][4] = $tournament2["out"][4]; // Anzahl Teilnehmer
 	$tournament["out"][201] = transcode_tiebr($group,$tournament2,201,$debug); // Feinwertung
@@ -276,17 +276,17 @@ if ($debug > 2) { echo "<br>paramuseAsTWZ: $paramuseAsTWZ  twz: $twz  tab_player
 		$geburtsjahr = $tab_record['out'][2008][0];
 		$name = $tab_record['out'][2040][0].",".$tab_record['out'][2041][0];
 		$PKZ = $tab_record['out'][2034][0];
-		$dwz = (integer) $tab_record['out'][2004][0];
-		$elo = (integer) $tab_record['out'][2003][0];
-		$fideid = (integer) $tab_record['out'][2033][0];
+		$dwz = (int) $tab_record['out'][2004][0];
+		$elo = (int) $tab_record['out'][2003][0];
+		$fideid = (int) $tab_record['out'][2033][0];
 		$land = $tab_record['out'][2006][0];
 		if (strlen($land) > 3) $land = '';
 		$FIDEcco = $tab_record['out'][2007][0];
 		if (strlen($FIDEcco) > 3) $FIDEcco = '';
 
 		If ($group) { 	// Mannschaftsturniere
-			$manid = (integer) $tab_record['out'][2061][0];
-			$brett = (integer) $tab_record['out'][2062][0];
+			$manid = (int) $tab_record['out'][2061][0];
+			$brett = (int) $tab_record['out'][2062][0];
 			// Tabelle clm_dwz_spieler
 			$mglnr++;
 			$a_team[$mglnr] = $manid;
@@ -471,9 +471,9 @@ if ($debug > 1) {echo "<br>3060 ".$lang->t3060.': '.$tab_record['out'][3060][0];
 		$slength += $tab_record['length'];
 		
 		$name = $tab_record['out'][3040][0];
-		$land = (integer) $tab_record['out'][3043][0];
-		$tlnnr = (integer) $tab_record['out'][3060][0];
-		$mannr = (integer) $tab_record['out'][3060][0];
+		$land = (int) $tab_record['out'][3043][0];
+		$tlnnr = (int) $tab_record['out'][3060][0];
+		$mannr = (int) $tab_record['out'][3060][0];
 		$keyS = '`sid`, `name`, `swt_id`, `zps`, `liste`, `man_nr`, `tln_nr`, `bem_int`, `published`';
 		$valueS = $season.", '".$name."', ".$new_swt_tid.", '-1', 62, ".$mannr.", ".$tlnnr.", '".$bem_int."', 1";
 		$sql = "INSERT INTO #__clm_swt_mannschaften (".$keyS.") VALUES (".$valueS.")";

@@ -265,7 +265,7 @@ class CLMModelSWTTurnierErg extends JModelLegacy {
 		
 		//Paarungen auslesen
 		$sp = 1;
-		$bye_brett = (integer) (round($anz_teilnehmer / 2) + 1);
+		$bye_brett = (int) (round($anz_teilnehmer / 2) + 1);
 		$bye_count = 0;
 		while($sp <= $anz_teilnehmer) {
 			$rnd = 1;

@@ -11,7 +11,7 @@ function clm_api_db_arena_import($arena_code,$season,$turnier,$group=false,$upda
     $lang = clm_core::$lang->imports;
 	$group = false;
 	if ($test) $debug = 1; else $debug = 0;
-	$auser = (integer) clm_core::$access->getId(); // aktueller CLM-User
+	$auser = (int) clm_core::$access->getId(); // aktueller CLM-User
 	if ($test)	echo "<br><br>Test - keine Übernahme der Daten ins CLM!"; 
 	$new_ID = 0;
 	//CLM parameter auslesen
@@ -336,11 +336,11 @@ if ($debug > 1) { echo "<br>sql: ";	var_dump($sql); }
 if ($debug > 0) { echo "<br><br>-- Spielerdaten --<br>";	}
 	foreach ($s_spieler as $key => $spieler) {
 if ($debug > 1) { echo "<br>a_spieler: ";	var_dump($spieler); }
-		$snr = (integer) $key;
+		$snr = (int) $key;
 		$name = $spieler->name;
-		$twz = (integer) $spieler->elo;
-		$elo = (integer) $spieler->elo;
-		$start_dwz = (integer) $spieler->elo;
+		$twz = (int) $spieler->elo;
+		$elo = (int) $spieler->elo;
+		$start_dwz = (int) $spieler->elo;
 		$performance = $spieler->performance;
 		$tieBreak = $spieler->tieBreak;
 		$snr_max = $snr;

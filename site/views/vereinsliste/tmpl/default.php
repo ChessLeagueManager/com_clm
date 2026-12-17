@@ -31,7 +31,7 @@ $fe_vereinsliste_hpage 	= $config->fe_vereinsliste_hpage;
 $fe_vereinsliste_dwz 	= $config->fe_vereinsliste_dwz;
 $fe_vereinsliste_elo 	= $config->fe_vereinsliste_elo;
 $verein_mail 			= $config->verein_mail;
-$auser = (integer) clm_core::$access->getId(); // aktueller CLM-User
+$auser = (int) clm_core::$access->getId(); // aktueller CLM-User
 $archive_check = clm_core::$api->db_check_season_user($sid);
 
 // Browsertitelzeile setzen

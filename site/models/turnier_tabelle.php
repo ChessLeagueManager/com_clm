@@ -1,9 +1,9 @@
 <?php
 /**
  * @ Chess League Manager (CLM) Component 
- * @Copyright (C) 2008-2023 CLM Team.  All rights reserved
+ * @Copyright (C) 2008-2026 CLM Team.  All rights reserved
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
- * @link http://www.chessleaguemanager.de
+ * @link https://chessleaguemanager.org
  * @author Thomas Schwietert
  * @email fishpoke@fishpoke.de
  * @author Andreas Dorn
@@ -82,10 +82,10 @@ class CLMModelTurnier_Tabelle extends JModelLegacy {
 		}
 		//Auf-Abstieg- bzw. Qualifikationmarker setzen
 			$turParams = new clm_class_params($this->turnier->params);
-			$qualiUp = (integer) $turParams->get('qualiUp', 0);
-			$qualiUpPoss = $qualiUp + (integer) $turParams->get('qualiUpPoss', 0);
-			$qualiDown = (integer) $turParams->get('qualiDown', 0);
-			$qualiDownPoss = $qualiDown + (integer) $turParams->get('qualiDownPoss', 0);
+			$qualiUp = (int) $turParams->get('qualiUp', 0);
+			$qualiUpPoss = $qualiUp + (int) $turParams->get('qualiUpPoss', 0);
+			$qualiDown = (int) $turParams->get('qualiDown', 0);
+			$qualiDownPoss = $qualiDown + (int) $turParams->get('qualiDownPoss', 0);
 			foreach ($this->players as $key => $value) {
 				if ($qualiUp > 0 AND $value->rankingPos <= $qualiUp) {
 					// Aufsteiger
