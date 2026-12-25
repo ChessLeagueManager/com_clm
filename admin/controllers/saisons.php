@@ -43,7 +43,7 @@ class CLMControllerSaisons extends JControllerLegacy {
 		$where = array();
 		$orderby = "";
 		if ($search_saison) {
-			$where[] = 'LOWER(a.name) LIKE "' . $db->escape('%' . $search_saison . '%') . '"';
+			$where[] = "LOWER(a.name) LIKE '" . $db->escape('%' . $search_saison . '%') . "'";
 		}
 		if ($filter_state) {
 			if ($filter_state == 'P') {

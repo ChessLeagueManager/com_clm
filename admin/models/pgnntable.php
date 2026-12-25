@@ -1,9 +1,9 @@
 <?php
 /**
  * @ Chess League Manager (CLM) Component 
- * @Copyright (C) 2008-2022 CLM Team.  All rights reserved
+ * @Copyright (C) 2008-2026 CLM Team.  All rights reserved
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
- * @link http://www.chessleaguemanager.de
+ * @link https://chessleaguemanager.org
  * @author Thomas Schwietert
  * @email fishpoke@fishpoke.de
  * @author Andreas Dorn
@@ -57,7 +57,7 @@ class CLMModelPGNntable extends JModelLegacy {
 		
 		// offene Notationen auslesen
 		$query = "SELECT * FROM #__clm_pgn "
-			.' WHERE tkz = "'.$tkz.'"'
+			." WHERE tkz = '".$tkz."'"
 			.' AND tid = '.$tid
 			.' AND runde = 0 ';
 		$gameslist	= clm_core::$db->loadObjectList($query);
@@ -85,7 +85,7 @@ class CLMModelPGNntable extends JModelLegacy {
 	function getTEntries () {
 		$query = "SELECT * FROM #__clm_player_decode "
 				.' WHERE sid = '.$this->turnier[0]->sid
-				.' AND source = "pgn_import" ';
+				." AND source = 'pgn_import' ";
 		$tentries	= clm_core::$db->loadObjectList($query);
 		$aentries = array();
 		foreach ($tentries as $te1) {

@@ -840,7 +840,7 @@ function publish()
 		$query = ' UPDATE #__clm_mannschaften'
 			.' SET published = '.(int) $publish
 			.' WHERE id IN ( '. $cids .' )'
-			.' AND ZPS !="0" '
+			." AND ZPS !='0' "
 			.' AND ( checked_out IS NULL OR checked_out = 0 OR ( checked_out = '.(int) $user->get('id') .' ) )';
 			}
 		else {

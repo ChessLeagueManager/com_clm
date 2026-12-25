@@ -472,7 +472,8 @@ class CLMModelSWTLigainfo extends JModelLegacy {
 		$values = '';
 		foreach ($spalten as $spalte) {
 			$fields .= '`'.$spalte.'`,';
-			$values .= ' "'.clm_escape(clm_core::$load->request_string($spalte)).'",';
+//			$values .= ' "'.clm_escape(clm_core::$load->request_string($spalte)).'",';
+			$values .= " '".clm_escape(clm_core::$load->request_string($spalte))."',";
 		}
 		$fields = substr ($fields, 0, -1);
 		$values = substr ($values, 0, -1);

@@ -331,16 +331,26 @@ class CLMModelSWTLigaerg extends JModelLegacy {
 						. '`tln_nr`, `brett`, `heim`, `weiss`, `spieler`, `zps`, `gegner`, `gzps`, '
 						. '`ergebnis`, `kampflos`, `punkte`, `gemeldet`';
 					if ($dwz_edit > 0) $sp_fields .= ', `dwz_edit`, `dwz_editor`';		
-					$sp_hvalues = '"'.$sid.'", "'.$swt_id.'", "'.$runde.'", "'.$p.'", "'.$dgang.'", '
-								. '"'.$htln_nr.'", "'.$b.'", "1", "'.$hweiss.'", '
-								. '"'.$hmgl_nr.'", "'.$hzps.'", "'.$gmgl_nr.'", "'.$gzps.'", '
-								. '"'.$ergebnis.'", "'.$kampflos.'", "'.$hpunkte.'", "'.clm_core::$access->getID().'"';
-					if ($dwz_edit > 0) $sp_hvalues .= ', "'.$dwz_edit.'", "'.$dwz_editor.'"';					
-					$sp_gvalues = '"'.$sid.'", "'.$swt_id.'", "'.$runde.'", "'.$p.'", "'.$dgang.'", '
-								. '"'.$gtln_nr.'", "'.$b.'", "0", "'.$gweiss.'", '
-								. '"'.$gmgl_nr.'", "'.$gzps.'", "'.$hmgl_nr.'", "'.$hzps.'", '
-								. '"'.$ergebnis.'", "'.$kampflos.'", "'.$gpunkte.'", "'.clm_core::$access->getID().'"';
-					if ($dwz_edit > 0) $sp_gvalues .= ', "'.$dwz_edit.'", "'.$dwz_editor.'"';							
+//					$sp_hvalues = '"'.$sid.'", "'.$swt_id.'", "'.$runde.'", "'.$p.'", "'.$dgang.'", '
+//								. '"'.$htln_nr.'", "'.$b.'", "1", "'.$hweiss.'", '
+//								. '"'.$hmgl_nr.'", "'.$hzps.'", "'.$gmgl_nr.'", "'.$gzps.'", '
+//								. '"'.$ergebnis.'", "'.$kampflos.'", "'.$hpunkte.'", "'.clm_core::$access->getID().'"';
+					$sp_hvalues = "'".$sid."', '".$swt_id."', '".$runde."', '".$p."', '".$dgang."', "
+								. "'".$htln_nr."', '".$b."', '1', '".$hweiss."', "
+								. "'".$hmgl_nr."', '".$hzps."', '".$gmgl_nr."', '".$gzps."', "
+								. "'".$ergebnis."', '".$kampflos."', '".$hpunkte."', '".clm_core::$access->getID()."'";
+//					if ($dwz_edit > 0) $sp_hvalues .= ', "'.$dwz_edit.'", "'.$dwz_editor.'"';					
+					if ($dwz_edit > 0) $sp_hvalues .= ", '".$dwz_edit."', '".$dwz_editor."'";					
+//					$sp_gvalues = '"'.$sid.'", "'.$swt_id.'", "'.$runde.'", "'.$p.'", "'.$dgang.'", '
+//								. '"'.$gtln_nr.'", "'.$b.'", "0", "'.$gweiss.'", '
+//								. '"'.$gmgl_nr.'", "'.$gzps.'", "'.$hmgl_nr.'", "'.$hzps.'", '
+//								. '"'.$ergebnis.'", "'.$kampflos.'", "'.$gpunkte.'", "'.clm_core::$access->getID().'"';
+					$sp_gvalues = "'".$sid."', '".$swt_id."', '".$runde."', '".$p."', '".$dgang."', "
+								. "'".$gtln_nr."', '".$b."', '0', '".$gweiss."', "
+								. "'".$gmgl_nr."', '".$gzps."', '".$hmgl_nr."', '".$hzps."', "
+								. "'".$ergebnis."', '".$kampflos."', '".$gpunkte."', '".clm_core::$access->getID()."'";
+//					if ($dwz_edit > 0) $sp_gvalues .= ', "'.$dwz_edit.'", "'.$dwz_editor.'"';							
+					if ($dwz_edit > 0) $sp_gvalues .= ", '".$dwz_edit."', '".$dwz_editor."'";							
 					$query = ' INSERT IGNORE INTO #__clm_swt_rnd_spl'
 							. ' ( ' . $sp_fields . ' ) '
 							. ' VALUES ( ' . $sp_hvalues . ' ), ( ' . $sp_gvalues . ' ); ';
@@ -463,22 +473,38 @@ class CLMModelSWTLigaerg extends JModelLegacy {
 				if ($gergebnis == 2) $gergebnis = 6;
 			}
 			
-			$m_hvalues = '"'.$sid.'", "'.$swt_id.'", "'.$runde.'", "'.$p.'", "'.$dgang.'", '
+/*			$m_hvalues = '"'.$sid.'", "'.$swt_id.'", "'.$runde.'", "'.$p.'", "'.$dgang.'", '
 						. '"1", "'.$htln_nr.'", "'.$gtln_nr.'", ';
 			if (is_null($hergebnis)) $m_hvalues .= 'NULL, '; else $m_hvalues .= '"'.$hergebnis.'", ';			
 			if (is_null($hkampflos)) $m_hvalues .= 'NULL, '; else $m_hvalues .= '"'.$hkampflos.'", ';			
 			if (is_null($hbrettpunkte)) $m_hvalues .= 'NULL, '; else $m_hvalues .= '"'.$hbrettpunkte.'", ';			
 			if (is_null($hmanpunkte)) $m_hvalues .= 'NULL, '; else $m_hvalues .= '"'.$hmanpunkte.'", ';			
 			$m_hvalues .= ' "1"';
+*/
+			$m_hvalues = "'".$sid."', '".$swt_id."', '".$runde."', '".$p."', '".$dgang."', "
+						. "'1', '".$htln_nr."', '".$gtln_nr."', ";
+			if (is_null($hergebnis)) $m_hvalues .= 'NULL, '; else $m_hvalues .= "'".$hergebnis."', ";			
+			if (is_null($hkampflos)) $m_hvalues .= 'NULL, '; else $m_hvalues .= "'".$hkampflos."', ";			
+			if (is_null($hbrettpunkte)) $m_hvalues .= 'NULL, '; else $m_hvalues .= "'".$hbrettpunkte."', ";			
+			if (is_null($hmanpunkte)) $m_hvalues .= 'NULL, '; else $m_hvalues .= "'".$hmanpunkte."', ";			
+			$m_hvalues .= " '1'";
 						
-			$m_gvalues = '"'.$sid.'", "'.$swt_id.'", "'.$runde.'", "'.$p.'", "'.$dgang.'", '
+/*			$m_gvalues = '"'.$sid.'", "'.$swt_id.'", "'.$runde.'", "'.$p.'", "'.$dgang.'", '
 						. '"0", "'.$gtln_nr.'", "'.$htln_nr.'", ';
 			if (is_null($gergebnis)) $m_gvalues .= 'NULL, '; else $m_gvalues .= '"'.$gergebnis.'", ';			
 			if (is_null($gkampflos)) $m_gvalues .= 'NULL, '; else $m_gvalues .= '"'.$gkampflos.'", ';			
 			if (is_null($gbrettpunkte)) $m_gvalues .= 'NULL, '; else $m_gvalues .= '"'.$gbrettpunkte.'", ';			
 			if (is_null($hmanpunkte)) $m_gvalues .= 'NULL, '; else $m_gvalues .= '"'.$gmanpunkte.'", ';			
 			$m_gvalues .= ' "1"';
-						
+*/
+			$m_gvalues = "'".$sid."', '".$swt_id."', '".$runde."', '".$p."', '".$dgang."', "
+						. "'0', '".$gtln_nr."', '".$htln_nr."', ";
+			if (is_null($gergebnis)) $m_gvalues .= 'NULL, '; else $m_gvalues .= "'".$gergebnis."', ";			
+			if (is_null($gkampflos)) $m_gvalues .= 'NULL, '; else $m_gvalues .= "'".$gkampflos."', ";			
+			if (is_null($gbrettpunkte)) $m_gvalues .= 'NULL, '; else $m_gvalues .= "'".$gbrettpunkte."', ";			
+			if (is_null($hmanpunkte)) $m_gvalues .= 'NULL, '; else $m_gvalues .= "'".$gmanpunkte."', ";			
+			$m_gvalues .= " '1'";
+
 			$query = ' INSERT IGNORE INTO #__clm_swt_rnd_man'
 					. ' ( ' . $m_fields . ' ) '
 					. ' VALUES ( ' . $m_hvalues . ' ), ( ' . $m_gvalues . ' ); ';

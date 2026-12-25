@@ -1,9 +1,9 @@
 <?php
 /**
  * @ Chess League Manager (CLM) Component 
- * @Copyright (C) 2008-2024 CLM Team.  All rights reserved
+ * @Copyright (C) 2008-2026 CLM Team.  All rights reserved
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
- * @link http://www.chessleaguemanager.de
+ * @link https://chessleaguemanager.org
  * @author Thomas Schwietert
  * @email fishpoke@fishpoke.de
  * @author Andreas Dorn
@@ -63,7 +63,7 @@ class CLMModelPGNdata extends JModelLegacy {
 		
 		// offene Notationen auslesen
 		$query = "SELECT * FROM #__clm_pgn "
-			.' WHERE tkz = "'.$tkz.'"'
+			." WHERE tkz = '".$tkz."'"
 			.' AND tid = '.$tid
 			.' AND runde = 0 ';
 //echo "<br>query: "; var_dump($query); //die(); 
@@ -108,7 +108,7 @@ class CLMModelPGNdata extends JModelLegacy {
 				if (clm_core::$load->request_int('paar'.$p, 0) == 0) continue;
 			if (clm_core::$load->request_int('brett'.$p, 0) == 0) continue;
 			$query = "DELETE FROM #__clm_pgn "
-				.' WHERE tkz = "'.$tkz.'"'
+				." WHERE tkz = '".$tkz."'"
 				.' AND tid = '.$tid
 				.' AND dg = '.clm_escape(clm_core::$load->request_int('dg'.$p))
 				.' AND runde = '.clm_escape(clm_core::$load->request_int('runde'.$p));

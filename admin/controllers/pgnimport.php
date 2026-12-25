@@ -162,14 +162,14 @@ if ($test_button > 0) {
 		if ($pgnnr > 0) {
 			$query =  ' SELECT * FROM #__clm_player_decode '
 					.' WHERE sid = '.$sid
-					.' AND source = "pgn_import"'
-					.' AND oname = "'.$game['White'].'"';
+					." AND source = 'pgn_import'"
+					." AND oname = '".$game['White']."'";
 			$sw_name = clm_core::$db->loadObject($query);
 			if (!is_null($sw_name)) $game['White'] = $sw_name->nname;
 			$query =  ' SELECT * FROM #__clm_player_decode '
 					.' WHERE sid = '.$sid
-					.' AND source = "pgn_import"'
-					.' AND oname = "'.$game['Black'].'"';
+					." AND source = 'pgn_import'"
+					." AND oname = '".$game['Black']."'";
 			$bw_name = clm_core::$db->loadObject($query);
 			if (!is_null($bw_name)) $game['Black'] = $bw_name->nname;
 
@@ -292,7 +292,7 @@ if ($test_button > 0) {
 				if ($tkz == 't') $paar = $gln->paar; else $paar = 0;
 				//Löschen eventuell bereits existierender Notationen zu Turnier/DG/Runde/Paar/Brett
 				$query = "DELETE FROM #__clm_pgn "
-						.' WHERE tkz = "'.$tkz.'"'
+						." WHERE tkz = '".$tkz."'"
 						.' AND tid = '.$tid
 						.' AND dg = '.$gln->dg
 						.' AND runde = '.$gln->runde
@@ -313,7 +313,7 @@ if ($test_button > 0) {
 					$pgnnr = clm_core::$db->insert_id();
 					if ($pgnnr == 0) {
 						$query = "SELECT id FROM #__clm_pgn "
-							.' WHERE tkz = "'.$tkz.'"'
+							." WHERE tkz = '".$tkz."'"
 							.' AND tid = '.$tid
 							.' AND dg = '.$gln->dg
 							.' AND runde = '.$gln->runde
@@ -358,7 +358,7 @@ if ($test_button > 0) {
 		} else {
 			if ($pgnnr == 0) {	// Import einer pgn-Datei
 				$query = "SELECT count(*) as anz FROM #__clm_pgn "
-							.' WHERE tkz = "'.$tkz.'"'
+							." WHERE tkz = '".$tkz."'"
 							.' AND tid = '.$tid;
 				$count_arr	= clm_core::$db->loadObjectList($query);
 				$count_id = $count_arr[0]->anz;
@@ -433,7 +433,7 @@ if ($test_button > 0) {
 		
 		// offene Notationen auslesen
 		$query = "SELECT * FROM #__clm_pgn "
-			.' WHERE tkz = "'.$tkz.'"'
+			." WHERE tkz = '".$tkz."'"
 			.' AND tid = '.$tid
 			.' AND runde = 0 ';
 		$gameslist	= clm_core::$db->loadObjectList($query);
@@ -559,7 +559,7 @@ if ($test_button > 0) {
 		$tid = $liga_arr[1];
 		
 		$query = "DELETE FROM #__clm_pgn "
-			.' WHERE tkz = "'.$tkz.'"'
+			." WHERE tkz = '".$tkz."'"
 			.' AND tid = '.$tid;
 		if ($all == false) 
 			$query .= ' AND runde = 0 ';
@@ -573,7 +573,7 @@ if ($test_button > 0) {
 				.' WHERE lid = '.$tid;
 		  } elseif ($tkz == 's') { 		
 			$query = 'UPDATE #__clm_turniere_rnd_spl '
-				.' SET pgn = "0" '
+				." SET pgn = '0' "
 				.' WHERE turnier = '.$tid;
 		  } 
 		  clm_core::$db->query($query);

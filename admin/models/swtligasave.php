@@ -55,11 +55,11 @@ class CLMModelSWTLigasave extends JModelLegacy {
 		
 		$tables = array ( 'liga', 'mannschaften', 'meldeliste_spieler', 'rnd_man', 'rnd_spl' );
 		
-		$where['liga']					= '`id` = "' . $swt_id . '"';
-		$where['mannschaften']			= '`swt_id` = "' . $swt_id . '"';
-		$where['meldeliste_spieler']	= '`swt_id` = "' . $swt_id . '"';
-		$where['rnd_man']				= '`swt_id` = "' . $swt_id . '"';
-		$where['rnd_spl']				= '`swt_id` = "' . $swt_id . '"';
+		$where['liga']					= "`id` = '" . $swt_id . "'";
+		$where['mannschaften']			= "`swt_id` = '" . $swt_id . "'";
+		$where['meldeliste_spieler']	= "`swt_id` = '" . $swt_id . "'";
+		$where['rnd_man']				= "`swt_id` = '" . $swt_id . "'";
+		$where['rnd_spl']				= "`swt_id` = '" . $swt_id . "'";
 		
 		if ($liga_id > 0 AND $update == 1) { $col_condition['liga']	= '`COLUMN_NAME` != "id"';
 										$upd = 	' UPDATE ' . $swt_prefix . 'liga'
@@ -84,13 +84,13 @@ class CLMModelSWTLigasave extends JModelLegacy {
 		$liga_col['rnd_man']			= 'lid';
 		$liga_col['rnd_spl']			= 'lid';
 		
-		$upd_set['liga']				= '`rnd` = "1"'; // Runden erstellt
-		$upd_set['mannschaften']		= '`man_nr` = CONCAT(`liga`, IF(`tln_nr` < 10,CONCAT("0",`tln_nr`),`tln_nr`)),'
-										.' `liste` = "9997", `published` = "1"';
+		$upd_set['liga']				= "`rnd` = '1'"; // Runden erstellt
+		$upd_set['mannschaften']		= "`man_nr` = CONCAT(`liga`, IF(`tln_nr` < 10,CONCAT('0',`tln_nr`),`tln_nr`)),"
+										." `liste` = '9997', `published` = '1'";
 		//$upd_set['mannschaften']		= '`liste` = "9997", `published` = "1"';
 		$upd_set['meldeliste_spieler']	= '`id` = `id`'; // leere Abfrage ginge nur mit if-Unterscheidung unten
-		$upd_set['rnd_man']				= '`gemeldet` = "9997", `zeit` = "'.$zeit.'"';
-		$upd_set['rnd_spl']				= '`gemeldet` = "9997"';
+		$upd_set['rnd_man']				= "`gemeldet` = '9997', `zeit` = '".$zeit."'";
+		$upd_set['rnd_spl']				= "`gemeldet` = '9997'";
 		
 		// Den Kopiervorgang durchführen
 		foreach ($tables as $table) {
@@ -158,7 +158,7 @@ class CLMModelSWTLigasave extends JModelLegacy {
 		
 			if ($table != 'liga') {
 				$upd = ' UPDATE ' . $swt_prefix . $table
-						. ' SET `' . $liga_col[$table] . '` = "' . $liga_id . '"'
+						. ' SET `' . $liga_col[$table] . "` = '" . $liga_id . "'"
 						. ' WHERE ' . $where[$table];
 				
 				//$db->setQuery ($upd);
@@ -212,7 +212,7 @@ class CLMModelSWTLigasave extends JModelLegacy {
 			
 			// gemeldet nur für bereits gespielte Runden setzen
 			if ($table == 'rnd_man' || $table == 'rnd_spl') {
-				$where_add = ' AND ((`runde` <= "'.$gesp_runden.'" AND `dg` = "'.$gesp_dgang.'") OR `dg` < "'.$gesp_dgang.'")';
+				$where_add = " AND ((`runde` <= '".$gesp_runden."' AND `dg` = '".$gesp_dgang."') OR `dg` < '".$gesp_dgang."')";
 			}
 			else {
 				$where_add = '';
@@ -220,7 +220,7 @@ class CLMModelSWTLigasave extends JModelLegacy {
 			
 			$upd_query[$table] = ' UPDATE ' . $clm_prefix . $table
 								. ' SET ' . $upd_set[$table]
-								. ' WHERE `'.$liga_col[$table].'` = "' . $liga_id . '"' . $where_add;
+								. ' WHERE `'.$liga_col[$table]."` = '" . $liga_id . "'" . $where_add;
 			
 			//echo "<br/><br/>upd_query[$table]: " . $upd_query[$table]; //DBG
 		
@@ -233,7 +233,7 @@ class CLMModelSWTLigasave extends JModelLegacy {
 			if ($table == 'rnd_man') { // Brett- und Mannschaftspunkte für noch nicht gespielte Runden löschen
 				$upd_query2 = ' UPDATE ' . $clm_prefix . $table
 								. ' SET `brettpunkte` = NULL, `manpunkte` = NULL'
-								. ' WHERE `'.$liga_col[$table] .'` = "' . $liga_id . '" AND ((`runde` > "'.$gesp_runden.'" AND `dg` = "'.$gesp_dgang.'") OR `dg` > "'.$gesp_dgang.'")';
+								. ' WHERE `'.$liga_col[$table] ."` = '" . $liga_id . "' AND ((`runde` > '".$gesp_runden."' AND `dg` = '".$gesp_dgang."') OR `dg` > '".$gesp_dgang."')";
 
 				//$db->setQuery ($upd_query2);
 				if (!clm_core::$db->query($upd_query2)) {
@@ -244,7 +244,7 @@ class CLMModelSWTLigasave extends JModelLegacy {
 		
 			if ($table == 'rnd_spl') { // Brettergebnisse für noch nicht gespielte Runden löschen
 				$upd_query2 = ' DELETE FROM ' . $clm_prefix . $table
-								. ' WHERE `'.$liga_col[$table] .'` = "' . $liga_id . '" AND ((`runde` > "'.$gesp_runden.'" AND `dg` = "'.$gesp_dgang.'") OR `dg` > "'.$gesp_dgang.'")';
+								. ' WHERE `'.$liga_col[$table] ."` = '" . $liga_id . "' AND ((`runde` > '".$gesp_runden."' AND `dg` = '".$gesp_dgang."') OR `dg` > '".$gesp_dgang."')";
 
 				//$db->setQuery ($upd_query2);
 				if (!clm_core::$db->query($upd_query2)) {
@@ -257,7 +257,7 @@ class CLMModelSWTLigasave extends JModelLegacy {
 		
 		//mannschaftnummer nach 'meldeliste_spieler') {
 	
-				$query = ' SELECT `liga`, `tln_nr`, `id` as `man_id`, CONCAT(`liga`, IF(`tln_nr` < 10,CONCAT("0",`tln_nr`),`tln_nr`)) as `mnr`'
+				$query = " SELECT `liga`, `tln_nr`, `id` as `man_id`, CONCAT(`liga`, IF(`tln_nr` < 10,CONCAT('0',`tln_nr`),`tln_nr`)) as `mnr`"
 						.' FROM ' . $swt_prefix . 'mannschaften'.' as m '
 						. ' WHERE `liga` = "' . $liga_id . '"';
 				
@@ -271,9 +271,9 @@ class CLMModelSWTLigasave extends JModelLegacy {
 				foreach ($objs as $obj) {
 				
 					$sql = ' UPDATE ' . $clm_prefix . 'meldeliste_spieler'
-							. ' SET `mnr` = "' . $obj->mnr . '"'  
-							. ' WHERE `mnr` = "' . $obj->man_id . '"'
-							. ' AND `lid` = "' . $liga_id . '"';
+							. " SET `mnr` = '" . $obj->mnr . "'"  
+							. " WHERE `mnr` = '" . $obj->man_id . "'"
+							. " AND `lid` = '" . $liga_id . "'";
 				//echo "<br/><br/>query: $query"; //DBG
 
 					//$db->setQuery ($sql);
@@ -288,11 +288,11 @@ class CLMModelSWTLigasave extends JModelLegacy {
 		$anz_mannschaften = $swt_db_data['anz_mannschaften'];
 		// man_nr für spielfrei zurücksetzen
 		$sql_fix = ' UPDATE #__clm_mannschaften'
-					. ' SET `man_nr` = "0", `name` = "spielfrei"'
-					. ' , `published` = "0"'
-					. ' WHERE `liga` = "' . $liga_id . '"'
-					. ' AND (`name` = "spielfrei" OR `name` = "")'
-					. ' AND `zps` = "0"';
+					. " SET `man_nr` = '0', `name` = 'spielfrei'"
+					. " , `published` = '0'"
+					. " WHERE `liga` = '" . $liga_id . "'"
+					. " AND (`name` = 'spielfrei' OR `name` = '')"
+					. " AND `zps` = '0'";
 		//$db->setQuery ($sql_fix);
 		if (!clm_core::$db->query($sql_fix)) {
 			print $db->getErrorMsg ();
@@ -417,14 +417,14 @@ class CLMModelSWTLigasave extends JModelLegacy {
 					$name = 'Durchgang ' . $d . ', Runde ' . $r;
 				}
 				if (isset($swt_data['runden_datum'][$rt]) AND $swt_data['runden_datum'][$rt] != "0000-00-00" AND $swt_data['runden_datum'][$rt] != "1970-01-01") {
-					$values .= ' ( "'.$sid.'", "'.$name.'", "'.$liga_id.'", "'.$rt.'", "'.$swt_data['runden_datum'][$rt].'", "'.$swt_data['runden_beginn'][$rt].'", "'.$published.'", "'.$sl_ok.'", '
-							. '"Import durch SWT Datei.", "9997", "'.$zeit.'" ), ';
+					$values .= " ('".$sid."', '".$name."', '".$liga_id."', '".$rt."', '".$swt_data['runden_datum'][$rt].'", "'.$swt_data['runden_beginn'][$rt]."', '".$published."', '".$sl_ok."', "
+							. "'Import durch SWT Datei', '9997', '".$zeit."' ), ";
 				} elseif (isset($termineFromDatabase[$rt]) AND $termineFromDatabase[$rt]->datum != "0000-00-00" AND $termineFromDatabase[$rt]->datum != "1970-01-01") {
-					$values .= ' ( "'.$sid.'", "'.$name.'", "'.$liga_id.'", "'.$rt.'", "'.$termineFromDatabase[$rt]->datum.'", "'.$termineFromDatabase[$rt]->startzeit.'", "'.$published.'", "'.$sl_ok.'", '
-							. '"Import durch SWT Datei.", "9997", "'.$zeit.'" ), ';
+					$values .= " ( '".$sid."', '".$name."', '".$liga_id."', '".$rt."', '".$termineFromDatabase[$rt]->datum.'", "'.$termineFromDatabase[$rt]->startzeit."', '".$published."', '".$sl_ok."', "
+							. "'Import durch SWT Datei', '9997', '".$zeit."' ), ";
 				} else {
-					$values .= ' ( "'.$sid.'", "'.$name.'", "'.$liga_id.'", "'.$rt.'", "1970-01-01", "00:00:00", "'.$published.'", "'.$sl_ok.'", '
-							. '"Import durch SWT Datei.", "9997", "'.$zeit.'" ), ';
+					$values .= " ( '".$sid."', '".$name."', '".$liga_id."', '".$rt."', '1970-01-01', '00:00:00', '".$published."', '".$sl_ok."', "
+							. "'Import durch SWT Datei', '9997', '".$zeit."' ), ";
 				}
 			}
 			

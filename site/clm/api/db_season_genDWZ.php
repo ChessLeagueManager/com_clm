@@ -1,9 +1,9 @@
 <?php 
 /**
  * @ Chess League Manager (CLM) Component 
- * @Copyright (C) 2008-2023 CLM Team.  All rights reserved
+ * @Copyright (C) 2008-2026 CLM Team.  All rights reserved
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
- * @link http://www.chessleaguemanager.de
+ * @link https://chessleaguemanager.org
 */
 // Berechenen der inoffiziellen DWZ einer Saison
 function clm_api_db_season_genDWZ($id,$group=true) {
@@ -66,7 +66,7 @@ function clm_api_db_season_genDWZ($id,$group=true) {
 	// Vermeintliches Ende bestimmen
 	$query='SELECT MAX(datum) as date'
 			.' FROM #__clm_runden_termine'
-			.' WHERE FIND_IN_SET(liga,"'.$ligen.'") != 0';
+			." WHERE FIND_IN_SET(liga,'".$ligen."') != 0";
 	$datum = clm_core::$db->loadObjectList($query);
 	if(count($datum)==0) {
 			return array(true, "e_calculateDWZNoRound"); 	
@@ -115,7 +115,7 @@ function clm_api_db_season_genDWZ($id,$group=true) {
 		else
 			$query='SELECT zps, PKZ as spieler, gzps, gPKZ as gegner, ergebnis';
 		$query .= ' FROM #__clm_rnd_spl'
-			.' WHERE FIND_IN_SET(lid,"'.$ligen.'") != 0'
+			." WHERE FIND_IN_SET(lid,'".$ligen."') != 0"
 			.' AND heim = 1';
 	} 
 	$partien = clm_core::$db->loadObjectList($query);

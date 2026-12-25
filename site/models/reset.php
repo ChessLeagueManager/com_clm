@@ -138,7 +138,7 @@ class CLMModelReset extends JModelLegacy
 		// Build the query
 		$query 	= 'UPDATE #__users'
 				. ' SET password = '.$db->Quote($password)
-				. ' , activation = ""'
+				. " , activation = ''"
 				. ' WHERE id = '.(int) $id
 				. ' AND activation = '.$db->Quote($token)
 				. ' AND block = 0';
