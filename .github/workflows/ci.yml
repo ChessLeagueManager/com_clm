@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Syntax (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["7.4", "8.5"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - run: tests/lint.sh
+
+  integration:
+    name: Installation (${{ matrix.joomla }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # Je Joomla-Version, die clm.xml nennt, das letzte Release.
+        joomla:
+          - 4.4.14-php8.2-apache
+          - 5.4.12-php8.3-apache
+          - 6.2.2-php8.5-apache
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Der Update-Test sucht das letzte Release in der Historie.
+          fetch-depth: 0
+      - run: tests/integration/run.sh
+        env:
+          JOOMLA_IMAGE: joomla:${{ matrix.joomla }}
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: integration-${{ matrix.joomla }}
+          path: tests/integration/results/
+          if-no-files-found: ignore
+          retention-days: 14
