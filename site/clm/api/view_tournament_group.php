@@ -34,6 +34,8 @@ function clm_api_view_tournament_group($liga=2) {
 	}
 	if(clm_core::$access->access('BE_league_create') !== false || clm_core::$access->access('BE_teamtournament_create') !== false) {
 		$table->add_button($lang->copy,$lang->copy_title,json_encode(array("db_tournament_copy",array("",true))),"clm_table_event clm_button clm_button_new clm_button_big clm_button_big_save-copy");	
+		$table->add_button($lang->template,$lang->template_title,json_encode(array("db_tournament_template",array("",true))),"clm_table_event clm_button clm_button_new clm_button_big clm_button_big_save-copy");
+		$table->add_button($lang->templates,$lang->templates_title,clm_core::$load->gen_url(array("section"=>"ligavorlagen"),array("view","liga")),"clm_table_url clm_button clm_button_big clm_button_big_article");
 	}
 	if(clm_core::$access->access('BE_league_delete' ) !== false  || clm_core::$access->access('BE_teamtournament_delete') !== false) {
 		$table->add_button($lang->del,$lang->del_title,json_encode(array("db_tournament_del",array("",true))),"clm_table_event clm_button clm_button_del clm_table_confirm clm_button_big clm_button_big_delete");	

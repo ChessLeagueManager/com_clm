@@ -398,6 +398,12 @@ switch ($controllerName) {
 			$controllerName = 'info';
 		}
 		break;
+	case 'ligavorlagen':
+		if(!clm_class_league_template::allowed(0) AND !clm_class_league_template::allowed(1)) {
+			$app->enqueueMessage( Text::_( 'NO_PERMISSION' ),'warning' );
+			$controllerName = 'info';
+		}
+		break;
 	case 'mturniere':
 		if(!$clmAccess->access('BE_teamtournament_general')) {		
 			$app->enqueueMessage( Text::_( 'NO_PERMISSION' ),'warning' );

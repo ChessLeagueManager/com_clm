@@ -60,6 +60,8 @@ class CLMControllerMTurniere extends JControllerLegacy
 		}
 		// Neue ID
 		$row->published	= 0;
+		// Werte aus einer Vorlage übernehmen
+		CLMLeagueTemplate::load($row, $lists, 1);
 	} else { 
 	// Prüfen ob User Berechtigung zum editieren hat
 	$saison		=Table::getInstance( 'saisons', 'TableCLM' );
@@ -172,6 +174,7 @@ function save() {
 
 function saveIt($apply=false)
 	{
+	if (CLMLeagueTemplate::saveForm(1)) return;
 	$mainframe	= Factory::getApplication();
 
 	// Check for request forgeries
@@ -388,6 +391,7 @@ function saveIt($apply=false)
 
 	function cancel()
 	{
+	if (CLMLeagueTemplate::cancelForm()) return;
 	$mainframe	= Factory::getApplication();
 	// Check for request forgeries
 	defined('clm') or die('Restricted access');

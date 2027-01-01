@@ -16,6 +16,7 @@ $ -> Language fix or change
 ^ Anpassung php 8.5 
 ^ Anpassung sql_mode ANSI_QUOTES
 + Anlegen zusätzlicher Vereinscodes optional möglich
++ Ligen/Mannschaftsturniere: Vorlagen anlegen, bearbeiten und verwenden (#153)
 
 - - - - - 5.1.4 - [02-12-2026] - - - - - - - - - - - - - - - - - - - -
 ^ Ergebnismeldung Liga: Beachtung Spieltermin pro Paarung

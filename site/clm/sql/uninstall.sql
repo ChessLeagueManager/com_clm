@@ -36,6 +36,7 @@ DROP TABLE IF EXISTS #__clm_dwz_vereine;
 DROP TABLE IF EXISTS #__clm_dwz_verbaende;
 DROP TABLE IF EXISTS #__clm_ergebnis;
 DROP TABLE IF EXISTS #__clm_liga;
+DROP TABLE IF EXISTS #__clm_liga_template;
 DROP TABLE IF EXISTS #__clm_logging;
 DROP TABLE IF EXISTS #__clm_mannschaften;
 DROP TABLE IF EXISTS #__clm_meldeliste_spieler;
