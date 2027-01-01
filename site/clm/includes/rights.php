@@ -117,6 +117,7 @@ $rights["db_tournament_genFIDERating"]=array(1,"BE_tournament_edit_round","BE_le
 $rights["db_tournament_delFIDERating"]=array(1,"BE_tournament_edit_round","BE_league_edit_round","BE_teamtournament_edit_round",1,0); // inoff. DWZ löschen
 $rights["db_tournament_updateDWZ"]=array(1,"BE_tournament_edit_detail","BE_league_edit_detail","BE_teamtournament_edit_detail",1,0); // DWZ des Turniers aktualisieren
 $rights["db_tournament_copy"]=array(5,"BE_tournament_create","BE_league_create","BE_teamtournament_create",1,0); // Kopieren
+$rights["db_tournament_template"]=array(5,"BE_tournament_create","BE_league_create","BE_teamtournament_create",1,0); // Als Vorlage speichern
 $rights["db_tournament_genRounds"]=array(1,"BE_tournament_edit_round","BE_league_edit_round","BE_teamtournament_edit_round",1,0); // Runden generieren
 $rights["db_tournament_delRounds"]=array(1,"BE_tournament_edit_round","BE_league_edit_round","BE_teamtournament_edit_round",1,0); // Runden Löschen
 $rights["db_tournament_del"]=array(1,"BE_tournament_delete","BE_league_delete","BE_teamtournament_delete",1,0); // Löschen

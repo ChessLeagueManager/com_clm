@@ -35,6 +35,7 @@ $logs[]="db_tournament_updateDWZ";
 $logs[]="db_tournament_genRounds";
 $logs[]="db_tournament_delRounds";
 $logs[]="db_tournament_copy";
+$logs[]="db_tournament_template";
 $logs[]="db_pgn_export";
 $logs[]="db_pgn_template";
 $logs[]="test_print";

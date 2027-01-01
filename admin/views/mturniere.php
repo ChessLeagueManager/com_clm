@@ -36,7 +36,8 @@ class CLMViewMTurniere
 	public static function mturnier(&$row, $lists, $option, $new)
 	{
 	Factory::getApplication()->input->set('hidemainmenu', true);
-	CLMViewMTurniere::setMTurnierToolbar($new, $row->sid);
+	if (CLMLeagueTemplate::isEdit($lists)) CLMLeagueTemplate::toolbar(1);
+	else CLMViewMTurniere::setMTurnierToolbar($new, $row->sid);
 
 	// Konfigurationsparameter auslesen
 	$config = clm_core::$db->config();
@@ -218,6 +219,7 @@ class CLMViewMTurniere
 		</script>
 
  <form action="index.php" method="post" name="adminForm" id="adminForm">
+  <?php CLMLeagueTemplate::head($lists, 'mturniere'); ?>
   <div class="width-60 fltlft">
   <fieldset class="adminform">
    <legend><?php echo Text::_( 'MTURN_DATA' ); ?></legend>

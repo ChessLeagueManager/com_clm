@@ -37,7 +37,8 @@ class CLMViewLigen
 	public static function liga(&$row, $lists, $option, $new )
 	{
 	Factory::getApplication()->input->set('hidemainmenu', true);
-	CLMViewLigen::setLigaToolbar($new, $row->sid);
+	if (CLMLeagueTemplate::isEdit($lists)) CLMLeagueTemplate::toolbar(0);
+	else CLMViewLigen::setLigaToolbar($new, $row->sid);
 
 	// Konfigurationsparameter auslesen
 	$config = clm_core::$db->config();
@@ -199,6 +200,7 @@ class CLMViewLigen
 		</script>
 
  <form action="index.php" method="post" name="adminForm" id="adminForm">
+  <?php CLMLeagueTemplate::head($lists, 'ligen'); ?>
   <div class="width-60 fltlft">
   <fieldset class="adminform">
    <legend><?php echo Text::_( 'LEAGUE_DATA' ); ?></legend>
