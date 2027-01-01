@@ -1,0 +1,72 @@
+# Wegwerf-Umgebung von run.sh: zwei Joomla-Seiten und eine Datenbank.
+#
+#   fresh     Neuinstallation des aktuellen Stands, danach Aufruf aller Views
+#   updated   letztes Release, danach Update auf den aktuellen Stand
+#
+# Das Netz hat keine Verbindung nach außen, es wird kein Port geöffnet, und die
+# Datenbank liegt nur im Arbeitsspeicher.
+
+x-site: &site
+  image: ${JOOMLA_IMAGE:?bitte über run.sh starten}
+  networks: [stack]
+  depends_on:
+    db:
+      condition: service_healthy
+  volumes:
+    - ${RESULTS:?bitte über run.sh starten}/packages:/packages:ro
+    - ./crawl.php:/crawl.php:ro
+  # Apache startet erst, wenn Joomla fertig installiert ist.
+  healthcheck:
+    test: ["CMD-SHELL", "curl -sf -o /dev/null http://localhost/administrator/index.php"]
+    interval: 1s
+    timeout: 5s
+    retries: 120
+
+x-site-env: &site-env
+  JOOMLA_DB_HOST: db
+  JOOMLA_DB_USER: root
+  JOOMLA_DB_PASSWORD: ${TEST_PASSWORD:?bitte über run.sh starten}
+  JOOMLA_DB_PREFIX: jos_
+  JOOMLA_SITE_NAME: CLM Test
+  JOOMLA_ADMIN_USER: Administrator
+  JOOMLA_ADMIN_USERNAME: admin
+  JOOMLA_ADMIN_PASSWORD: ${TEST_PASSWORD:?bitte über run.sh starten}
+  JOOMLA_ADMIN_EMAIL: admin@example.invalid
+
+services:
+  db:
+    image: ${MYSQL_IMAGE:-mysql:8.4}
+    # Das Protokoll aller SQL-Anweisungen zeigt auch die Fehler, die CLM selbst
+    # nicht meldet. Es muss groß genug für eine ganze Installation sein.
+    command:
+      - --skip-log-bin
+      - --innodb-flush-log-at-trx-commit=0
+      - --innodb-redo-log-capacity=16M
+      - --performance-schema-consumer-events-statements-history-long=ON
+      - --performance-schema-events-statements-history-long-size=20000
+    environment:
+      MYSQL_ROOT_PASSWORD: ${TEST_PASSWORD:?bitte über run.sh starten}
+    tmpfs:
+      - /var/lib/mysql
+    networks: [stack]
+    # Über TCP, denn der Server der Ersteinrichtung lauscht nur auf dem Socket.
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_ROOT_PASSWORD mysqladmin ping -h127.0.0.1 -uroot --silent"]
+      interval: 1s
+      retries: 120
+
+  fresh:
+    <<: *site
+    environment:
+      <<: *site-env
+      JOOMLA_DB_NAME: fresh
+
+  updated:
+    <<: *site
+    environment:
+      <<: *site-env
+      JOOMLA_DB_NAME: updated
+
+networks:
+  stack:
+    internal: true

@@ -1,0 +1,30 @@
+# Bekannte Probleme, die den Test nicht fehlschlagen lassen (siehe tests/README.md).
+# Jede Zeile ist ein Textstück der Meldung. Behobene Zeilen bitte löschen.
+
+# site/clm/sql/base_data.sql: Nach Bedenkzeit 37 fehlt ein Komma, nach 38 steht
+# eines zu viel. Neuinstallationen seit 5.1.4 haben dadurch gar keine Bedenkzeiten.
+Neuinstallation: SQL: SQL syntax error | -- -- Daten für Tabelle `jos_clm_zeitmodus`
+
+# "use Joomla\CMS\Factory;" fehlt: site/models/mitglieder.php und
+# admin/views/turdecode/view.html.php
+view=mitglieder: HTTP 500: Class "Factory" not found
+admin view=turdecode: HTTP 500: Class "Factory" not found
+
+# Meldelisten kopieren: admin/models/copymeldeliste.php wurde nie eingecheckt.
+admin view=copymeldeliste: HTTP 500: count()
+
+# admin/controllers/meldelisten.php: die Liste liest eine Tabelle, die es nicht gibt.
+admin section=meldelisten: HTTP 500: Table 'fresh.jos_clm_meldeliste_mannschaft' doesn't exist
+
+# redirect() erwartet seit Joomla 4 als zweiten Wert den HTTP-Status, nicht die Meldung.
+view=aktuell_runde&format=raw: HTTP 500: You have not supplied a valid HTTP status code
+view=mitglieder_details: HTTP 500: You have not supplied a valid HTTP status code
+
+# site/views/paarungsliste/tmpl/rang_pdf.php: count() auf eine Zahl statt eine Liste.
+view=paarungsliste&format=pdf&layout=rang: HTTP 500: count()
+
+# site/views/reset/tmpl/default.php: parseXMLInstallFile() gibt es nicht mehr.
+view=reset: HTTP 500:
+
+# site/views/turnier_rangliste/view.ch.php: ch ohne Anführungszeichen. Nirgends verlinkt.
+view=turnier_rangliste&format=ch: HTTP 500: Undefined constant "ch"
