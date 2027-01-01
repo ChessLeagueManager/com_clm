@@ -61,16 +61,5 @@ class TableCLMSonderranglistenform extends Table
 	
 	}
 	
-	function reorderAll() {
-		$query = 'SELECT DISTINCT turnier FROM '.$this->_db->nameQuote($this->_tbl);
-		$this->_db->setQuery($query);
-		$turniere = $this->_db->loadResultArray();
-		
-
-		foreach($turniere as $turnier) {
-			$this->reorder('turnier = '.$turnier);
-		}
-		return true;
-	}
 
 }

@@ -329,33 +329,11 @@ class CLMControllerTurPlayers extends JControllerLegacy {
 	
 		// alle enthaltenen IDs
 		$cid		= clm_core::$load->request_array_int('cid');
-		$total		= count( $cid );
 	
 		// alle Order-Einträge
 		$order		= clm_core::$load->request_array_int('order');
 	
-		$row =Table::getInstance( 'turnier_teilnehmer', 'TableCLM' );
-		
-		$groupings = array();
-	
-		// update ordering values
-		for( $i=0; $i < $total; $i++ ) {
-			$row->load( (int) $cid[$i] );
-			// track categories
-			$groupings[] = $row->turnier;
-	
-			if ($row->ordering != $order[$i]) {
-				$row->ordering = $order[$i];
-				if (!$row->store()) {
-					$this->app->enqueueMessage( $db->getErrorMsg(),'error' );
-				}
-			}
-		}
-		// execute update Order for each parent group
-		$groupings = array_unique( $groupings );
-		foreach ($groupings as $group){
-			$row->reorder('turnier = '.(int) $group);
-		}
+		CLMOrdering::save('#__clm_turniere_tlnr', $cid, $order, 'turnier');
 										   
 		$this->app->enqueueMessage( Text::_('NEW_ORDERING_SAVED') );
 	

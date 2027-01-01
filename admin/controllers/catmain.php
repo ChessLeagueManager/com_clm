@@ -368,30 +368,9 @@ class CLMControllerCatMain extends JControllerLegacy {
 	
 		$cid		= clm_core::$load->request_array_int('cid');
 	
-		$total		= count( $cid );
 		$order		= clm_core::$load->request_array_int('order');
 	
-		$row =Table::getInstance( 'categories', 'TableCLM' );
-		$groupings = array();
-	
-		// update ordering values
-		for( $i=0; $i < $total; $i++ ) {
-			$row->load( (int) $cid[$i] );
-			// track categories
-			$groupings[] = $row->sid;
-	
-			if ($row->ordering != $order[$i]) {
-				$row->ordering = $order[$i];
-				if (!$row->store()) {
-					$this->app->enqueueMessage( $db->getErrorMsg(),'error' );
-				}
-			}
-		}
-		// execute updateOrder for each parent group
-		$groupings = array_unique( $groupings );
-		foreach ($groupings as $group){
-			$row->reorder('sid = '.(int) $group);
-		}
+		CLMOrdering::save('#__clm_categories', $cid, $order, 'sid');
 		
 		$this->app->enqueueMessage( Text::_('NEW_ORDERING_SAVED') );
 	

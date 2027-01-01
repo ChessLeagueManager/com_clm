@@ -54,16 +54,5 @@ class TableCLMAccessgroupsForm extends Table
 		return true;
 	}
 
-	function reorderAll() {
-		$query = 'SELECT DISTINCT name FROM '.$this->_db->nameQuote($this->_tbl);
-		$this->_db->setQuery($query);
-		$names = $this->_db->loadResultArray();
-		
-
-		foreach($names as $name) {
-			$this->reorder('name = '.$name);
-		}
-		return true;
-	}
 
 }

@@ -127,6 +127,10 @@ if(substr(JVERSION,0,1) == '4' OR substr(JVERSION,0,1) == '5' OR substr(JVERSION
 
 // Pfad zum JS-Verzeichnis
 DEFINE ('CLM_PATH_JAVASCRIPT', 'components'.DS.'com_clm'.DS.'javascript'.DS);
+// saveorder() fehlt ab Joomla 4, wird vom HTMLHelper 'grid.order' aber weiter aufgerufen
+if (version_compare(JVERSION, '4.0', '>=')) {
+	Factory::getDocument()->addScript(CLM_PATH_JAVASCRIPT.'saveorder.js');
+}
 // Set the table directory
 Table::addIncludePath(JPATH_ADMINISTRATOR.DS.'components'.DS.'com_clm'.DS.'tables');
 

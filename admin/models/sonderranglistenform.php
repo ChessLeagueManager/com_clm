@@ -201,23 +201,7 @@ class CLMModelSonderranglistenForm extends JModelLegacy {
 	function saveOrder() {
 		$cids = clm_core::$load->request_array_int('cid');
 		$order = clm_core::$load->request_array_int('order');
-		$row = Table::getInstance( 'sonderranglistenform', 'TableCLM' );
-		//var_dump(	$cids);
-		
-		for($i = 0; $i < count($cids); $i ++) {
-			$row->load((int)$cids[$i]);
-			if($row->ordering != $order[$i]) {
-				$row->ordering = $order[$i];
-				if(!$row->store()) {
-					$this->setError( $this->_db->getErrorMsg() );
-					return false;
-				}
-			}
-		}
-		if(!$row->reorderAll()) {
-			$this->setError( $this->_db->getErrorMsg() );
-			return false;
-		}
+		CLMOrdering::save('#__clm_turniere_sonderranglisten', $cids, $order, 'turnier');
 		return true;
 	}
 	

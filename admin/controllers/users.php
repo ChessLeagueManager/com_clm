@@ -873,32 +873,9 @@ function saveOrder(  )
 	$option		= clm_core::$load->request_string('option', '');
 	$section	= clm_core::$load->request_string('section', '');
 
-	$total		= count( $cid );
 	$order		= clm_core::$load->request_array_int('order');
 
-	$row =Table::getInstance( 'users', 'TableCLM' );
-	$groupings = array();
-
-	// update ordering values
-	for( $i=0; $i < $total; $i++ ) {
-		$row->load( (int) $cid[$i] );
-		// track categories
-		$groupings[] = $row->liga;
-
-		if ($row->ordering != $order[$i]) {
-			$row->ordering = $order[$i];
-			if (!$row->store()) {
-				$this->setRedirect('index.php?option=' . $option . '&section=' . $section);
-				$this->setMessage($db->getErrorMsg(),'error');
-				return;
-			}
-		}
-	}
-	// execute updateOrder for each parent group
-	$groupings = array_unique( $groupings );
-	foreach ($groupings as $group){
-		$row->reorder('id = '.(int) $group);
-	}
+	CLMOrdering::save('#__clm_user', $cid, $order, 'sid');
 	$app =Factory::getApplication();
 	$app->enqueueMessage( Text::_('CLM_NEW_ORDERING_SAVED') );
 	$mainframe->redirect( 'index.php?option='. $option.'&section='.$section );
