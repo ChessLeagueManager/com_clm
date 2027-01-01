@@ -190,7 +190,7 @@ class CLMModelSWTTurnierTlnr extends JModelLegacy {
 										'".CLMSWT::getFormValue('title','','string',$i)."', 
 										'".CLMSWT::getFormValue('FIDEcco','','string',$i)."',
 										".CLMSWT::getFormValue('FIDEid',0,'int',$i).", 
-										".CLMSWT::getFormValue('PKZ',0,'int',$i).", 
+										'".CLMSWT::getFormValue('PKZ','','string',$i)."', 
 										".CLMSWT::getFormValue('mgl_nr',0,'int',$i).", 
 										'".$zpscode."', 
 										"."0".", 

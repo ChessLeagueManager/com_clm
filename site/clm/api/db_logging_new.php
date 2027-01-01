@@ -29,8 +29,15 @@ function clm_api_db_logging_new($ids) {
 				$element->userid .", ".
 				$element->timestamp .", ".
 				$element->type .", ".
-				$element->name .", ".
-				$h_content;
+//				$element->name .", ".
+//				$h_content;
+				$element->name;
+				$a_content = explode ("|",$h_content);
+				if (is_array($a_content)) {
+					foreach ($a_content as $s_content) {
+						$lines[] = $s_content;
+					}
+				}
 			}
 		}
 	}

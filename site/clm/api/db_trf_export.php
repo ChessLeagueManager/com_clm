@@ -379,6 +379,7 @@ echo "<br>dateEnd $dateEnd";
 			if ($ratingexport === false) {
 				$line	.= ' '.sprintf('%-33s',clm_core::$load->sub_umlaute($players[$i]->name));
 				$line	.= ' '.sprintf('%4s',$players[$i]->twz);
+				$line	.= ' '.sprintf('%3s',$players[$i]->FIDEcco);
 			} else {
 				if (isset($players[$i]->FIDEid) > 0) {
 					$result = clm_core::$api->db_player_by_fideid($players[$i]->FIDEid);
