@@ -927,31 +927,9 @@ function saveOrder(  )
 	$option 	= clm_core::$load->request_string('option');
 	$section 	= clm_core::$load->request_string('section');
 							   
-	$total		= count( $cid );
 	$order		= clm_core::$load->request_array_int('order');
 
-	$row =Table::getInstance( 'mannschaften', 'TableCLM' );
-	$groupings = array();
-
-	// update ordering values
-	for( $i=0; $i < $total; $i++ ) {
-		$row->load( (int) $cid[$i] );
-		// track categories
-		$groupings[] = $row->liga;
-
-		if ($row->ordering != $order[$i]) {
-			$row->ordering = $order[$i];
-			if (!$row->store()) {
-				$mainframe->enqueueMessage( $db->getErrorMsg(), 'error' );
-				$mainframe->redirect( 'index.php?option='. $option.'&section='.$section );
-			}
-		}
-	}
-	// execute update Order for each parent group
-	$groupings = array_unique( $groupings );
-	foreach ($groupings as $group){
-		$row->reorder('liga = '.(int) $group);
-	}
+	CLMOrdering::save('#__clm_mannschaften', $cid, $order, 'liga');
 								  
 	$mainframe->enqueueMessage( Text::_('CLM_NEW_ORDERING_SAVED') );
 	$mainframe->redirect( 'index.php?option='. $option.'&section='.$section );
